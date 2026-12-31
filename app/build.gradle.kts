@@ -29,7 +29,7 @@ android {
                 storeFile = file(releaseKeystore)
                 storeType = "pkcs12"
                 storePassword = System.getenv("ORYX_KEYSTORE_PASSWORD")
-                keyAlias = "oryxomni"
+                keyAlias = System.getenv("ORYX_KEY_ALIAS")?.ifBlank { "oryxomni" } ?: "oryxomni"
                 keyPassword = System.getenv("ORYX_KEYSTORE_PASSWORD")
             }
         }

@@ -56,7 +56,7 @@ object Updates {
         if (!VERSION.matches(version) || !isNewer(version, current)) return null
         val assets = release.optJSONArray("assets") ?: return null
         val all = (0 until assets.length()).mapNotNull { assets.optJSONObject(it) }
-        for (abi in abis) {
+        for (abi in abis + "universal") {
             val asset = all.firstOrNull { it.optString("name") == "Oryx-Omni-$version-$abi.apk" } ?: continue
             val digest = asset.optString("digest").takeIf { it.startsWith("sha256:") }?.removePrefix("sha256:")?.lowercase()
             return UpdateInfo(version, asset.getString("browser_download_url"), asset.optLong("size"), digest, release.optString("body"))

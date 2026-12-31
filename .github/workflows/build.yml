@@ -2,8 +2,8 @@ name: Build
 
 on:
   push:
-    # test-* branches build the private test versions (in Oryx-Omni-Android-dev).
-    branches: [main, 'test-*']
+    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 
 # Files pass between the jobs through the cache, which has room of its own, and the finished APKs
@@ -199,14 +199,74 @@ jobs:
           echo "0eec3ed4163c273d8c8bf821f7d219e257921cf584aa3fb970715e458e631978  xray-linux.zip" | sha256sum -c -
           unzip -o -q xray-linux.zip xray -d xray-linux
           xray-linux/xray run -test -c app/build/generated-configs/xray-process.json
-      - name: Build the APKs
+      - name: Restore cached fallback release keystore (used only if repository secrets are not set)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/oryx-release.p12
+          key: oryx-release-keystore-v1
+      - name: Prepare release signing keystore
+        env:
+          ORYX_KEYSTORE_BASE64: ${{ secrets.ORYX_KEYSTORE_BASE64 }}
+          ORYX_KEYSTORE_PASSWORD: ${{ secrets.ORYX_KEYSTORE_PASSWORD }}
+          ORYX_KEY_ALIAS: ${{ secrets.ORYX_KEY_ALIAS }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$ORYX_KEYSTORE_BASE64" ] && [ -n "$ORYX_KEYSTORE_PASSWORD" ]; then
+            echo "$ORYX_KEYSTORE_BASE64" | base64 -d > ~/.android/oryx-secret.p12
+            echo "ORYX_KEYSTORE=$HOME/.android/oryx-secret.p12" >> "$GITHUB_ENV"
+            echo "ORYX_KEYSTORE_PASSWORD=$ORYX_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "ORYX_KEY_ALIAS=${ORYX_KEY_ALIAS:-oryxomni}" >> "$GITHUB_ENV"
+          else
+            if [ ! -f ~/.android/oryx-release.p12 ]; then
+              keytool -genkeypair -v                 -keystore ~/.android/oryx-release.p12                 -storetype PKCS12                 -alias oryxomni                 -keyalg RSA -keysize 2048 -validity 10000                 -storepass "oryxomni333" -keypass "oryxomni333"                 -dname "CN=Oryx Omni, O=Oryx Cloud, C=IR"
+            fi
+            echo "ORYX_KEYSTORE=$HOME/.android/oryx-release.p12" >> "$GITHUB_ENV"
+            echo "ORYX_KEYSTORE_PASSWORD=oryxomni333" >> "$GITHUB_ENV"
+            echo "ORYX_KEY_ALIAS=oryxomni" >> "$GITHUB_ENV"
+          fi
+      - name: Build the signed APKs
         run: gradle --no-daemon :app:assembleRelease :app:assembleDebug :app:assembleDebugAndroidTest
-      - name: Show the APK sizes
-        run: find app/build/outputs/apk -name '*.apk' -exec ls -l {} +
-      - name: The release APKs (unsigned), as a draft release to be signed
+      - name: Prepare versioned release APKs
+        run: |
+          VERSION=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          echo "APP_VERSION=$VERSION" >> "$GITHUB_ENV"
+          mkdir -p release-apks
+          for abi in arm64-v8a armeabi-v7a universal; do
+            src=$(ls app/build/outputs/apk/release/app-${abi}-release*.apk | head -n 1)
+            cp "$src" "release-apks/Oryx-Omni-${VERSION}-${abi}.apk"
+          done
+          ls -lh release-apks/
+      - name: Publish GitHub Release with signed APKs
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "ci-${{ github.run_id }}" --draft --target "${{ github.sha }}" --title "CI ${{ github.run_id }} (unsigned)" --notes "Unsigned build, deleted once signed." app/build/outputs/apk/release/*.apk
+        run: |
+          TAG="v${APP_VERSION}"
+          cat > release-notes.md <<EOF
+          ## Oryx Omni for Android ${APP_VERSION}
+
+          - **Which file?** \`Oryx-Omni-${APP_VERSION}-arm64-v8a.apk\` for almost every modern Android phone.
+          - Older 32-bit Android phones: \`Oryx-Omni-${APP_VERSION}-armeabi-v7a.apk\`.
+          - Not sure? Use \`Oryx-Omni-${APP_VERSION}-universal.apk\`.
+          - Telegram Channel: https://t.me/Oryxpln
+
+          ---
+          <div dir="rtl">
+
+          ## Oryx Omni نسخه ${APP_VERSION} برای اندروید
+
+          - **کدام فایل را نصب کنم؟** برای اکثر گوشی‌های جدید اندرویدی فایل \`Oryx-Omni-${APP_VERSION}-arm64-v8a.apk\` را دانلود و نصب کنید.
+          - برای گوشی‌های قدیمی‌تر ۳۲ بیتی: \`Oryx-Omni-${APP_VERSION}-armeabi-v7a.apk\`.
+          - اگر مطمئن نیستید: نسخه \`Oryx-Omni-${APP_VERSION}-universal.apk\` روی همه گوشی‌ها نصب می‌شود.
+          - کانال تلگرام: https://t.me/Oryxpln
+
+          </div>
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "Oryx Omni ${APP_VERSION}" --notes-file release-notes.md --draft=false
+            gh release upload "$TAG"               "release-apks/Oryx-Omni-${APP_VERSION}-arm64-v8a.apk"               "release-apks/Oryx-Omni-${APP_VERSION}-armeabi-v7a.apk"               "release-apks/Oryx-Omni-${APP_VERSION}-universal.apk"               --clobber
+          else
+            gh release create "$TAG"               "release-apks/Oryx-Omni-${APP_VERSION}-arm64-v8a.apk"               "release-apks/Oryx-Omni-${APP_VERSION}-armeabi-v7a.apk"               "release-apks/Oryx-Omni-${APP_VERSION}-universal.apk"               --target "${{ github.sha }}"               --title "Oryx Omni ${APP_VERSION}"               --notes-file release-notes.md
+          fi
       - name: Gather the test APKs
         run: |
           mkdir -p apks/debug apks/androidTest/debug
