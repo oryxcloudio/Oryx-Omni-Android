@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Oryx Omni angular stylized X emblem -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M24,34 L36,34 L48,50 L36,66 L24,66 L36,50 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M43,34 L50,34 L55,41 L66,24 L74,24 L56,50 L70,74 L61,74 L51,57 L40,74 L32,74 L48,50 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M78,24 L84,24 L65,51 L78,74 L72,74 L59,51 Z" />
+</vector>
