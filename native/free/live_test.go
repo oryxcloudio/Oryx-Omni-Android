@@ -13,11 +13,11 @@ import (
 	"time"
 )
 
-// TestLive opens every server of a network for real: BRIDGE_LIVE=vpngate go test -run TestLive -v
+// TestLive opens every server of a network for real: ORYX_LIVE=vpngate go test -run TestLive -v
 func TestLive(t *testing.T) {
-	kind := os.Getenv("BRIDGE_LIVE")
+	kind := os.Getenv("ORYX_LIVE")
 	if kind == "" {
-		t.Skip("set BRIDGE_LIVE to vpngate or riseup")
+		t.Skip("set ORYX_LIVE to vpngate or riseup")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
 	defer cancel()
@@ -27,7 +27,7 @@ func TestLive(t *testing.T) {
 		network = newRiseup(route)
 	}
 	p := newTunnels(network, "", filepath.Join(t.TempDir(), "x.json"), route)
-	if l := os.Getenv("BRIDGE_LYREBIRD"); l != "" {
+	if l := os.Getenv("ORYX_LYREBIRD"); l != "" {
 		ports, stop, err := startTransports(ctx, l, t.TempDir())
 		if err != nil {
 			t.Fatal(err)

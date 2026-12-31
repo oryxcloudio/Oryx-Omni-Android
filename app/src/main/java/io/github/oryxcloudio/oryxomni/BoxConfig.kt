@@ -149,7 +149,7 @@ object BoxConfig {
         val routeRules = JSONArray()
             .put(JSONObject().put("action", "sniff"))
             .put(JSONObject().put("protocol", "dns").put("action", "hijack-dns"))
-        if (input.proxy != null) routeRules.put(JSONObject().put("inbound", JSONArray().put("bridge-in")).put("outbound", "proxy"))
+        if (input.proxy != null) routeRules.put(JSONObject().put("inbound", JSONArray().put("oryx-in")).put("outbound", "proxy"))
         if (input.directIps.isNotEmpty()) routeRules.put(JSONObject().put("ip_cidr", JSONArray(input.directIps.map { if (':' in it) "$it/128" else "$it/32" })).put("outbound", "direct"))
         routeRules.put(JSONObject().put("ip_cidr", JSONArray().put(IRAN_FAKE_RANGE)).put("action", "reject"))
         // IPv6 comes into the VPN (so it doesn't leak), but most servers and WARP only carry IPv4:
@@ -217,7 +217,7 @@ object BoxConfig {
             inbounds.put(
                 JSONObject()
                     .put("type", "mixed")
-                    .put("tag", "bridge-in")
+                    .put("tag", "oryx-in")
                     .put("listen", "127.0.0.1")
                     .put("listen_port", p.port)
                     .put("users", JSONArray().put(JSONObject().put("username", p.user).put("password", p.secret))),

@@ -133,7 +133,7 @@ class FreeWays(private val context: Context, private val note: (String) -> Unit)
 
     // ---------- Opera, VeePN and VPN Gate ----------
 
-    private fun placesFile(kind: WayKind) = File(dir, "bridge-places-${kind.id}.json")
+    private fun placesFile(kind: WayKind) = File(dir, "oryx-places-${kind.id}.json")
 
     /** The locations a network offered last; empty until it has been asked once. */
     fun knownPlaces(kind: WayKind): List<FreePlace> = runCatching { readPlaces(JSONArray(placesFile(kind).readText())) }.getOrDefault(emptyList())
@@ -382,7 +382,7 @@ class FreeWays(private val context: Context, private val note: (String) -> Unit)
         val args = listOf(Proton.exe(context).path, "connect", "--port", "$port", "--data", Proton.dir(context).path) + (if (location.isNotEmpty()) listOf("--country", location) else emptyList()) + Proton.proxyArgs(route) +
             (through?.let { listOf("--relay", "127.0.0.1:$it") } ?: emptyList())
         val p = run(args) { line ->
-            val t = line.removePrefix("BRIDGE-PROTON ")
+            val t = line.removePrefix("ORYX-PROTON ")
             when {
                 t.startsWith("READY") -> {
                     ready.set(true)
@@ -421,7 +421,7 @@ class FreeWays(private val context: Context, private val note: (String) -> Unit)
     /** Straight to Tor, over obfs4 and webtunnel bridges that answered, and over its two ways that look like other traffic; `startsAt` is when each begins if none is known to work here. */
     private enum class TorWay(val startsAt: Long) { Direct(0), Bridges(2_000), Snowflake(10_000), Meek(25_000) }
 
-    private val stateFile get() = File(torDir, "bridge-state.json")
+    private val stateFile get() = File(torDir, "oryx-state.json")
 
     private fun state(): JSONObject = runCatching { JSONObject(stateFile.readText()) }.getOrDefault(JSONObject())
 
@@ -578,7 +578,7 @@ class FreeWays(private val context: Context, private val note: (String) -> Unit)
         data.mkdirs()
         data.setReadable(false, false)
         data.setReadable(true, true)
-        val file = File(data, "bridge.torrc")
+        val file = File(data, "oryx.torrc")
         file.writeText(Tor.torrc(port, data.path, geoip()?.path, country, o.through, bridges, lyrebird.path, android.os.Process.myPid()))
         val how = when {
             o.through != null -> "inside the tunnel"
@@ -622,7 +622,7 @@ class FreeWays(private val context: Context, private val note: (String) -> Unit)
             val part = File(torDir, "part-geoip")
             context.assets.open("tor/geoip").use { input -> part.outputStream().use { input.copyTo(it) } }
             part.renameTo(file)
-        }.onFailure { Log.w("Oryx Omni", "geoip", it) }
+        }.onFailure { Log.w("OryxOmni", "geoip", it) }
         file.takeIf { it.length() > 0 }
     }
 
@@ -712,7 +712,7 @@ object Tor {
         if (bridges.isNotEmpty()) {
             add("UseBridges 1")
             add("ClientTransportPlugin obfs4,webtunnel,meek_lite,snowflake exec $lyrebird")
-            bridges.forEach { add("Oryx Omni $it") }
+            bridges.forEach { add("Bridge $it") }
         }
         add("")
     }.joinToString("\n")

@@ -15,14 +15,14 @@ import org.robolectric.annotation.Config
 
 /**
  * The SNI finder with real tunnels, from the TLS check to what it saves, on this machine's own
- * network: set BRIDGE_AETHER to an Aether that runs here (aether.exe from Oryx Omni for Windows). It
+ * network: set ORYX_AETHER to an Aether that runs here (aether.exe from Oryx Omni for Windows). It
  * only opens local ports. A network like Hamrah-e Aval's, with HTTP/2 blocked over IPv4, is
  * played: there an IPv4 tunnel stands in for the one over IPv6.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35], application = android.app.Application::class)
 class FinderTest {
-    private val aether = System.getenv("BRIDGE_AETHER")
+    private val aether = System.getenv("ORYX_AETHER")
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val log = File.createTempFile("finder", ".log")
     private val dir = File(context.filesDir, "warp")
@@ -41,7 +41,7 @@ class FinderTest {
 
     @Before
     fun setUp() {
-        assumeTrue("set BRIDGE_AETHER to Aether's program", aether != null)
+        assumeTrue("set ORYX_AETHER to Aether's program", aether != null)
         val libs = File(context.filesDir, "libs").apply { mkdirs() }
         File(aether!!).copyTo(File(libs, "libaether.so"))
         context.applicationInfo.nativeLibraryDir = libs.path

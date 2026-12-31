@@ -1038,14 +1038,14 @@ class WarpRunner(private val context: Context, private val log: File) {
 
     companion object {
         private const val TAG = "OryxOmni"
-        private const val WAYS_FILE = "bridge-warp-ways.json"
+        private const val WAYS_FILE = "oryx-warp-ways.json"
 
         /** The ways that were cut while connected, and when: the next move leaves them for last. */
         private val CUTS = mutableListOf<Pair<Warp.Method, Long>>()
 
         /** Which ways a silent tunnel moves to first. */
         private val MOVE_ORDER = listOf(Warp.Method.H3, Warp.Method.H2_HIDDEN, Warp.Method.H2, Warp.Method.H2_FRAGMENT, Warp.Method.H2_IPV6)
-        private const val NAMES_FILE = "bridge-warp-names.json"
+        private const val NAMES_FILE = "oryx-warp-names.json"
         private val NAMES_LOCK = Any()
         private val FINDER_LOCK = Any()
 

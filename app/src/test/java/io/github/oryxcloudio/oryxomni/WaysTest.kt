@@ -157,7 +157,7 @@ class WaysTest {
     @Test
     fun `Tor's settings take bridges, a country and an outer tunnel`() {
         val line = "obfs4 192.0.2.1:443 0123456789ABCDEF0123456789ABCDEF01234567 cert=abc iat-mode=0"
-        assertEquals(listOf(line), Tor.bridgeLines("Oryx Omni $line\nnot a bridge\n$line"))
+        assertEquals(listOf(line), Tor.bridgeLines("Bridge $line\nnot a bridge\n$line"))
         val with = Tor.torrc(9050, "d", "g", "DE", null, listOf(line), "lyrebird", 7)
         assertTrue(with, "UseBridges 1" in with && "{de}" in with.lowercase() && line in with)
         val inside = Tor.torrc(9050, "d", null, "", 1080, emptyList(), "lyrebird", 7)

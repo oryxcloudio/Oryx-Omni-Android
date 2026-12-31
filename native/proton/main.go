@@ -9,7 +9,7 @@
 //	libproton.so connect --data DIR --port P [--country CC] [--relay HOST:PORT]
 //	libproton.so logout --data DIR
 //
-// Every line meant for Oryx Omni starts with "BRIDGE-PROTON ".
+// Every line meant for Oryx Omni starts with "ORYX-PROTON ".
 package main
 
 import (
@@ -55,7 +55,7 @@ const api = "https://vpn-api.proton.me"
 // appVersion says what client this is. Oryx Omni doesn't pass itself off as one of Proton's own apps.
 var appVersion = "Other"
 
-func say(format string, a ...any) { fmt.Printf("BRIDGE-PROTON "+format+"\n", a...) }
+func say(format string, a ...any) { fmt.Printf("ORYX-PROTON "+format+"\n", a...) }
 
 // withCodes: while signing in, an error from Proton starts with its number ("ERROR 8002 ..."), so
 // Oryx Omni can say it in the user's language. Other commands keep the plain text they always had.

@@ -16,7 +16,7 @@ object SniList {
         "https://cdn.jsdelivr.net/gh/oryxcloudio/Oryx-Omni-SNI@main/sni.txt",
     )
     const val ASSET = "sni.txt"
-    const val FILE = "bridge-sni.txt"
+    const val FILE = "oryx-sni.txt"
 
     /** The list changes at most once a day. */
     const val FRESH_MS = 24 * 60 * 60 * 1000L

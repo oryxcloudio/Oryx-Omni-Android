@@ -21,7 +21,7 @@ class Tunnels(private val context: Context, private val log: File, private val a
     private val free = FreeWays(context, ::note)
     private val open = CopyOnWriteArrayList<Opened>()
     private val runners = CopyOnWriteArrayList<WarpRunner>()
-    private val relayFile = File(context.filesDir, "bridge-relays.json")
+    private val relayFile = File(context.filesDir, "oryx-relays.json")
 
     var progress: (Step) -> Unit = {}
 

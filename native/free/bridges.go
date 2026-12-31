@@ -36,7 +36,7 @@ type bridgeLine struct {
 
 // parseOryx Omni reads a line as Tor writes them: obfs4 1.2.3.4:443 FINGERPRINT cert=... iat-mode=0
 func parseBridge(line string) (bridgeLine, bool) {
-	words := strings.Fields(strings.TrimPrefix(strings.TrimSpace(line), "Oryx Omni "))
+	words := strings.Fields(strings.TrimPrefix(strings.TrimSpace(line), "Bridge "))
 	if len(words) < 3 || (words[0] != "obfs4" && words[0] != "webtunnel") {
 		return bridgeLine{}, false
 	}

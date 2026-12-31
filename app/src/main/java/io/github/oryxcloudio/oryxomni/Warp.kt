@@ -523,7 +523,7 @@ object Warp {
     /** The WARP account inside a Oryx Omni WARP link (the starter list holds them), read without trusting it. */
     fun identityOf(link: String): String {
         val body = link.substringBefore('#')
-        require(body.startsWith("$SHARE_SCHEME?")) { "Not a Oryx Omni WARP link" }
+        require(body.startsWith("$SHARE_SCHEME?")) { "Not an Oryx Omni WARP link" }
         val account = body.removePrefix("$SHARE_SCHEME?").split('&')
             .firstOrNull { it.startsWith("a=") }?.removePrefix("a=")
             ?: throw IllegalArgumentException("This WARP link has no account")

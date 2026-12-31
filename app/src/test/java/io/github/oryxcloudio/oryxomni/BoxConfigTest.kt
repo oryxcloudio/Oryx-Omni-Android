@@ -105,13 +105,13 @@ class BoxConfigTest {
     }
 
     @Test
-    fun bridgesOwnProxyNeedsAPasswordAndUsesTheServer() {
+    fun oryxOwnProxyNeedsAPasswordAndUsesTheServer() {
         val c = JSONObject(Configs.build(listOf(server(0)), "id0").json)
-        val inbound = c.getJSONArray("inbounds").objects().first { it.getString("tag") == "bridge-in" }
+        val inbound = c.getJSONArray("inbounds").objects().first { it.getString("tag") == "oryx-in" }
         assertEquals("127.0.0.1", inbound.getString("listen"))
         assertEquals("user", inbound.getJSONArray("users").getJSONObject(0).getString("username"))
         val rules = c.getJSONObject("route").getJSONArray("rules").objects()
-        val viaProxy = rules.indexOfFirst { it.optJSONArray("inbound")?.getString(0) == "bridge-in" }
+        val viaProxy = rules.indexOfFirst { it.optJSONArray("inbound")?.getString(0) == "oryx-in" }
         val iran = rules.indexOfFirst { it.optJSONArray("domain_suffix") != null }
         assertTrue("Oryx Omni's own requests skip the Iran rule", viaProxy in 0 until iran)
         assertEquals("secret", c.getJSONObject("experimental").getJSONObject("clash_api").getString("secret"))

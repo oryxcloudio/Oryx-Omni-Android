@@ -13,23 +13,23 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 /**
- * The free ways for real, on this machine's own network: set BRIDGE_PROGRAMS to the resources
+ * The free ways for real, on this machine's own network: set ORYX_PROGRAMS to the resources
  * folder of Oryx Omni for Windows. It only opens local ports.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35], application = android.app.Application::class)
 class WaysLiveTest {
-    private val programs = System.getenv("BRIDGE_PROGRAMS")
+    private val programs = System.getenv("ORYX_PROGRAMS")
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val log = File.createTempFile("ways", ".log")
 
     @Before
     fun setUp() {
-        assumeTrue("set BRIDGE_PROGRAMS", programs != null)
+        assumeTrue("set ORYX_PROGRAMS", programs != null)
         // Tor ends with the process that owns it, so it wants a real one.
         org.robolectric.shadows.ShadowProcess.setPid((Class.forName("java.lang.ProcessHandle").let { it.getMethod("pid").invoke(it.getMethod("current").invoke(null)) } as Long).toInt())
         val libs = File(context.filesDir, "libs").apply { mkdirs() }
-        for ((from, to) in listOf("free/bridge-free.exe" to "free", "tor/tor.exe" to "tor", "tor/lyrebird.exe" to "lyrebird", "hello/bridge-hello.exe" to "hello", "aether/aether.exe" to "aether", "aether/pt/psiphon-tunnel-core.exe" to "psiphon"))
+        for ((from, to) in listOf("free/oryx-free.exe" to "free", "tor/tor.exe" to "tor", "tor/lyrebird.exe" to "lyrebird", "hello/oryx-hello.exe" to "hello", "aether/aether.exe" to "aether", "aether/pt/psiphon-tunnel-core.exe" to "psiphon"))
             File(programs, from).copyTo(File(libs, "lib$to.so"))
         context.applicationInfo.nativeLibraryDir = libs.path
     }
@@ -73,7 +73,7 @@ class WaysLiveTest {
             val ports = listOf(Programs.freePort(), Programs.freePort())
             val began = System.currentTimeMillis()
             val port = runner.move(ports)
-            println("moved to $port in ${System.currentTimeMillis() - began} ms; remembered ${File(context.filesDir, "warp/bridge-warp-ways.json").takeIf { it.exists() }?.readText()}")
+            println("moved to $port in ${System.currentTimeMillis() - began} ms; remembered ${File(context.filesDir, "warp/oryx-warp-ways.json").takeIf { it.exists() }?.readText()}")
             assertTrue(port in ports && Net.pingThroughSocks(port!!, 10_000))
         } finally {
             runner.stop()
@@ -92,8 +92,8 @@ class WaysLiveTest {
         try {
             val port = runner.start(Warp.FASTEST, {}, {})
             val spares = listOf(Programs.freePort(), Programs.freePort())
-            val clash = LocalAccess(Programs.freePort(), "bridge", "secret")
-            val proxy = LocalAccess(Programs.freePort(), "bridge", "secret")
+            val clash = LocalAccess(Programs.freePort(), "oryx", "secret")
+            val proxy = LocalAccess(Programs.freePort(), "oryx", "secret")
             fun input(selected: String, tcpOnly: Boolean) = BoxInput(
                 emptyList(), selected, emptyList(), bypassIran = false, rulesDir = null, logPath = null, clash = clash, proxy = proxy,
                 wayPort = port, warpSpares = if (selected == Warp.ID) spares else emptyList(), tcpOnly = tcpOnly, cachePath = File.createTempFile("cache", ".db").path.replace('\\', '/'),

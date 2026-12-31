@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicInteger
  * shorter limit, since a phone has less memory and its data may cost money.
  */
 class WayTester(private val context: Context, private val log: File, private val show: (WayTest) -> Unit) {
-    private val file = File(context.filesDir, "bridge-way-test.json")
+    private val file = File(context.filesDir, "oryx-way-test.json")
 
     @Volatile
     private var stopped = false

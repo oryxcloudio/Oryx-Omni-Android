@@ -227,11 +227,11 @@ class SniListTest {
         }
     }
 
-    /** With BRIDGE_SOCKS, the port of a real Aether tunnel on this machine: the finder's check gets through it. */
+    /** With ORYX_SOCKS, the port of a real Aether tunnel on this machine: the finder's check gets through it. */
     @Test
     fun `a real tunnel answers`() {
-        val port = System.getenv("BRIDGE_SOCKS")?.toInt()
-        org.junit.Assume.assumeTrue("set BRIDGE_SOCKS to a tunnel's port", port != null)
+        val port = System.getenv("ORYX_SOCKS")?.toInt()
+        org.junit.Assume.assumeTrue("set ORYX_SOCKS to a tunnel's port", port != null)
         assertTrue(Net.pingThroughSocks(port!!))
     }
 }
