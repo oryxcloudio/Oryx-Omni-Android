@@ -1,0 +1,385 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+# Files pass between the jobs through the cache, which has room of its own, and the finished APKs
+# come out as a draft release: private repositories have little room for workflow artifacts.
+permissions:
+  contents: write
+
+env:
+  SING_BOX_VERSION: 1.14.4
+  # The test server's user; the emulator test connects with it.
+  TEST_UUID: b831381d-6324-4d53-ad4f-8cda48b30811
+
+jobs:
+  libbox:
+    name: sing-box library
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reuse the library if this version was already built
+        id: cached
+        uses: actions/cache@v4
+        with:
+          path: libbox.aar
+          key: libbox-${{ env.SING_BOX_VERSION }}-arm64-arm-amd64-lean-v1
+      - name: Get sing-box
+        if: steps.cached.outputs.cache-hit != 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: SagerNet/sing-box
+          ref: v${{ env.SING_BOX_VERSION }}
+          path: sing-box
+      - name: Set up Go
+        if: steps.cached.outputs.cache-hit != 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version: 1.26.10
+          cache: false
+      - name: Set up the Android NDK
+        if: steps.cached.outputs.cache-hit != 'true'
+        id: ndk
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28
+      - name: Set up Java
+        if: steps.cached.outputs.cache-hit != 'true'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      # sing-box's own build adds Tailscale, NaiveProxy, OpenVPN and more, which Oryx Omni doesn't use;
+      # without them the library is much smaller. The rest are its own build settings.
+      - name: Build the library
+        if: steps.cached.outputs.cache-hit != 'true'
+        working-directory: sing-box
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: |
+          make lib_install
+          export PATH="$PATH:$(go env GOPATH)/bin"
+          gomobile bind -v -o libbox.aar \
+            -target android/arm64,android/arm,android/amd64 -androidapi 24 \
+            -javapkg=io.nekohasekai -libname=box -trimpath -buildvcs=false \
+            -ldflags "-X github.com/sagernet/sing-box/constant.Version=$SING_BOX_VERSION -X runtime.godebugDefault=multipathtcp=0,tlssha1=1 -checklinkname=0 -s -w -buildid=" \
+            -tags with_gvisor,with_quic,with_wireguard,with_utls,with_clash_api,badlinkname,tfogo_checklinkname0 \
+            ./experimental/libbox
+          mv libbox.aar ../libbox.aar
+      - name: Keep the library for the next job
+        uses: actions/cache/save@v4
+        with:
+          path: libbox.aar
+          key: run-${{ github.run_id }}-${{ github.run_attempt }}-libbox
+
+  lantern:
+    name: Lantern's core
+    runs-on: ubuntu-latest
+    env:
+      # Lantern's own client core, the commit the Windows app builds too.
+      RADIANCE_COMMIT: 2a209d3
+    steps:
+      - uses: actions/checkout@v5
+      - name: Reuse the build if this commit was already built
+        id: cached
+        uses: actions/cache@v4
+        with:
+          path: lantern-out
+          key: lantern-${{ env.RADIANCE_COMMIT }}-${{ hashFiles('native/lantern/*.go', 'native/lantern/radiance/*', '.github/get-lantern.sh') }}-v1
+      - name: Set up Go
+        if: steps.cached.outputs.cache-hit != 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version: 1.26.12
+          cache: false
+      - name: Set up the Android NDK
+        if: steps.cached.outputs.cache-hit != 'true'
+        id: ndk
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28
+      - name: Build Lantern's core for each ABI
+        if: steps.cached.outputs.cache-hit != 'true'
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: bash .github/get-lantern.sh
+      - name: Keep it for the next job
+        uses: actions/cache/save@v4
+        with:
+          path: lantern-out
+          key: run-${{ github.run_id }}-${{ github.run_attempt }}-lantern
+
+  apk:
+    name: Test and build the APKs
+    runs-on: ubuntu-latest
+    needs: [libbox, lantern]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get the sing-box library
+        uses: actions/cache/restore@v4
+        with:
+          path: libbox.aar
+          key: run-${{ github.run_id }}-${{ github.run_attempt }}-libbox
+          fail-on-cache-miss: true
+      - name: Put the library in place
+        run: mkdir -p app/libs && mv libbox.aar app/libs/
+      - name: Get the Iranian site and address lists
+        run: |
+          mkdir -p app/src/main/assets/rules app/build/rules
+          for name in geoip-ir.srs geosite-ir.srs; do
+            curl -fsSL -o "app/src/main/assets/rules/$name" "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/$name"
+            cp "app/src/main/assets/rules/$name" app/build/rules/
+          done
+          # Russia's and China's lists, for their switches (SagerNet's own).
+          for name in geosite-category-ru geosite-cn; do
+            curl -fsSL -o "app/src/main/assets/rules/$name.srs" "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/$name.srs"
+          done
+          for name in geoip-ru geoip-cn; do
+            curl -fsSL -o "app/src/main/assets/rules/$name.srs" "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/$name.srs"
+          done
+          cp app/src/main/assets/rules/*.srs app/build/rules/
+          ls -l app/src/main/assets/rules
+      - name: Get Xray, checked against known hashes
+        run: bash .github/get-xray.sh
+      - name: Get Aether (Free WARP) and Psiphon, checked against known hashes
+        run: bash .github/get-aether.sh
+      - name: Get Arman VPN core (Firefox VPN), checked against known hashes
+        run: bash .github/get-fox.sh
+      - name: Set up Go for the other free ways
+        uses: actions/setup-go@v5
+        with:
+          go-version: 1.26.10
+          cache: false
+      - name: Build the free-network client and the relay, and get Tor, checked against known hashes
+        run: bash .github/get-free.sh
+      - name: Get Lantern's core
+        uses: actions/cache/restore@v4
+        with:
+          path: lantern-out
+          key: run-${{ github.run_id }}-${{ github.run_attempt }}-lantern
+          fail-on-cache-miss: true
+      - name: Put Lantern's core with the other programs
+        run: |
+          for abi in arm64-v8a armeabi-v7a x86_64; do install -m 755 "lantern-out/$abi/liblantern.so" "app/src/main/jniLibs/$abi/liblantern.so"; done
+          cp lantern-out/LICENSE-GPL-3.0.txt app/src/main/assets/licenses/LICENSE-GPL-3.0-lantern.txt
+          cp lantern-out/LANTERN-SOURCE.txt app/src/main/assets/licenses/
+          ls -l app/src/main/jniLibs/*/liblantern.so
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.7.0
+      - name: Keep the same debug key between builds, so a test APK installs over the last one
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-${{ github.run_id }}
+          restore-keys: debug-keystore-
+      - name: Run the tests
+        run: gradle --no-daemon :app:testDebugUnitTest
+      - name: Check the generated configs with sing-box and Xray themselves
+        run: |
+          curl -fsSL -o sing-box.tar.gz "https://github.com/SagerNet/sing-box/releases/download/v$SING_BOX_VERSION/sing-box-$SING_BOX_VERSION-linux-amd64.tar.gz"
+          tar -xzf sing-box.tar.gz --strip-components=1 --wildcards '*/sing-box'
+          ls app/build/generated-configs/*.json
+          for config in app/build/generated-configs/*.json; do
+            [ "$(basename "$config")" = xray-process.json ] && continue
+            echo "checking $config"
+            ./sing-box check -c "$config"
+          done
+          # The Android builds need Android's loader, so the same Xray version's Linux build checks it.
+          curl -fsSL -o xray-linux.zip "https://github.com/XTLS/Xray-core/releases/download/v26.10.21/Xray-linux-64.zip"
+          echo "0eec3ed4163c273d8c8bf821f7d219e257921cf584aa3fb970715e458e631978  xray-linux.zip" | sha256sum -c -
+          unzip -o -q xray-linux.zip xray -d xray-linux
+          xray-linux/xray run -test -c app/build/generated-configs/xray-process.json
+      - name: Restore cached fallback release keystore (used only if repository secrets are not set)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/oryx-release.p12
+          key: oryx-release-keystore-v1
+      - name: Prepare release signing keystore
+        env:
+          ORYX_KEYSTORE_BASE64: ${{ secrets.ORYX_KEYSTORE_BASE64 }}
+          ORYX_KEYSTORE_PASSWORD: ${{ secrets.ORYX_KEYSTORE_PASSWORD }}
+          ORYX_KEY_ALIAS: ${{ secrets.ORYX_KEY_ALIAS }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$ORYX_KEYSTORE_BASE64" ] && [ -n "$ORYX_KEYSTORE_PASSWORD" ]; then
+            echo "$ORYX_KEYSTORE_BASE64" | base64 -d > ~/.android/oryx-secret.p12
+            echo "ORYX_KEYSTORE=$HOME/.android/oryx-secret.p12" >> "$GITHUB_ENV"
+            echo "ORYX_KEYSTORE_PASSWORD=$ORYX_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "ORYX_KEY_ALIAS=${ORYX_KEY_ALIAS:-oryxomni}" >> "$GITHUB_ENV"
+          else
+            if [ ! -f ~/.android/oryx-release.p12 ]; then
+              keytool -genkeypair -v                 -keystore ~/.android/oryx-release.p12                 -storetype PKCS12                 -alias oryxomni                 -keyalg RSA -keysize 2048 -validity 10000                 -storepass "oryxomni333" -keypass "oryxomni333"                 -dname "CN=Oryx Omni, O=Oryx Cloud, C=IR"
+            fi
+            echo "ORYX_KEYSTORE=$HOME/.android/oryx-release.p12" >> "$GITHUB_ENV"
+            echo "ORYX_KEYSTORE_PASSWORD=oryxomni333" >> "$GITHUB_ENV"
+            echo "ORYX_KEY_ALIAS=oryxomni" >> "$GITHUB_ENV"
+          fi
+      - name: Build the signed APKs
+        run: gradle --no-daemon :app:assembleRelease :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Prepare versioned release APKs
+        run: |
+          VERSION=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          echo "APP_VERSION=$VERSION" >> "$GITHUB_ENV"
+          mkdir -p release-apks
+          for abi in arm64-v8a armeabi-v7a universal; do
+            src=$(ls app/build/outputs/apk/release/app-${abi}-release*.apk | head -n 1)
+            cp "$src" "release-apks/Oryx-Omni-Android-${VERSION}-${abi}.apk"
+          done
+          ls -lh release-apks/
+      - name: Publish GitHub Release with signed APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${APP_VERSION}"
+          cat > release-notes.md <<EOF
+          ## Oryx Omni Android ${APP_VERSION}
+
+          - **Which file?** \`Oryx-Omni-Android-${APP_VERSION}-arm64-v8a.apk\` for almost every modern Android phone.
+          - Older 32-bit Android phones: \`Oryx-Omni-Android-${APP_VERSION}-armeabi-v7a.apk\`.
+          - Not sure? Use \`Oryx-Omni-Android-${APP_VERSION}-universal.apk\`.
+          - Telegram Channel: https://t.me/Oryxpln
+
+          ---
+          <div dir="rtl">
+
+          ## Oryx Omni Android ${APP_VERSION}
+
+          - **کدام فایل را نصب کنم؟** برای اکثر گوشی‌های جدید اندرویدی فایل \`Oryx-Omni-Android-${APP_VERSION}-arm64-v8a.apk\` را دانلود و نصب کنید.
+          - برای گوشی‌های قدیمی‌تر ۳۲ بیتی: \`Oryx-Omni-Android-${APP_VERSION}-armeabi-v7a.apk\`.
+          - اگر مطمئن نیستید: نسخه \`Oryx-Omni-Android-${APP_VERSION}-universal.apk\` روی همه گوشی‌ها نصب می‌شود.
+          - کانال تلگرام: https://t.me/Oryxpln
+
+          </div>
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "Oryx Omni Android ${APP_VERSION}" --notes-file release-notes.md --draft=false
+            gh release upload "$TAG"               "release-apks/Oryx-Omni-Android-${APP_VERSION}-arm64-v8a.apk"               "release-apks/Oryx-Omni-Android-${APP_VERSION}-armeabi-v7a.apk"               "release-apks/Oryx-Omni-Android-${APP_VERSION}-universal.apk"               --clobber
+          else
+            gh release create "$TAG"               "release-apks/Oryx-Omni-Android-${APP_VERSION}-arm64-v8a.apk"               "release-apks/Oryx-Omni-Android-${APP_VERSION}-armeabi-v7a.apk"               "release-apks/Oryx-Omni-Android-${APP_VERSION}-universal.apk"               --target "${{ github.sha }}"               --title "Oryx Omni Android ${APP_VERSION}"               --notes-file release-notes.md
+          fi
+      - name: Gather the test APKs
+        run: |
+          mkdir -p apks/debug apks/androidTest/debug
+          cp app/build/outputs/apk/debug/*.apk apks/debug/
+          cp app/build/outputs/apk/androidTest/debug/*.apk apks/androidTest/debug/
+      - name: Keep the test APKs for the emulator
+        uses: actions/cache/save@v4
+        with:
+          path: apks
+          key: run-${{ github.run_id }}-${{ github.run_attempt }}-apks
+      - name: Show the test report if something failed
+        if: failure()
+        run: find app/build/test-results -name '*.xml' -exec grep -l '<failure' {} + | xargs -r cat
+
+  emulator:
+    name: Connect on an emulator
+    runs-on: ubuntu-latest
+    needs: apk
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get the test APKs
+        uses: actions/cache/restore@v4
+        with:
+          path: apks
+          key: run-${{ github.run_id }}-${{ github.run_attempt }}-apks
+          fail-on-cache-miss: true
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Start a VLESS server the emulator reaches at 10.0.2.2
+        run: |
+          curl -fsSL -o sing-box.tar.gz "https://github.com/SagerNet/sing-box/releases/download/v$SING_BOX_VERSION/sing-box-$SING_BOX_VERSION-linux-amd64.tar.gz"
+          tar -xzf sing-box.tar.gz --strip-components=1 --wildcards '*/sing-box'
+          cat > server.json <<EOF
+          {
+            "log": { "level": "info", "output": "server.log" },
+            "inbounds": [{ "type": "vless", "tag": "vless-in", "listen": "0.0.0.0", "listen_port": 10808, "users": [{ "uuid": "$TEST_UUID" }] }],
+            "outbounds": [{ "type": "direct" }]
+          }
+          EOF
+          nohup ./sing-box run -c server.json > server.out 2>&1 &
+          sleep 2
+          cat server.out
+      # A server only Xray can run: VLESS over xhttp with REALITY (borrowing www.google.com's certificate).
+      - name: Start an Xray server (xhttp + REALITY) on 10809
+        run: |
+          curl -fsSL -o xray.zip "https://github.com/XTLS/Xray-core/releases/download/v26.10.21/Xray-linux-64.zip"
+          echo "0eec3ed4163c273d8c8bf821f7d219e257921cf584aa3fb970715e458e631978  xray.zip" | sha256sum -c -
+          unzip -o -q xray.zip xray -d xray-server
+          keys=$(xray-server/xray x25519)
+          private=$(echo "$keys" | awk -F': ' 'NR==1{print $2}')
+          public=$(echo "$keys" | awk -F': ' 'NR==2{print $2}')
+          echo "REALITY_PUBLIC_KEY=$public" >> "$GITHUB_ENV"
+          cat > xray-server.json <<EOF
+          {
+            "log": { "loglevel": "info", "access": "xray-server.log", "error": "xray-server.log" },
+            "inbounds": [{
+              "listen": "0.0.0.0", "port": 10809, "protocol": "vless",
+              "settings": { "clients": [{ "id": "$TEST_UUID" }], "decryption": "none" },
+              "streamSettings": {
+                "network": "xhttp", "xhttpSettings": { "path": "/oryx" },
+                "security": "reality",
+                "realitySettings": { "target": "www.google.com:443", "serverNames": ["www.google.com"], "privateKey": "$private", "shortIds": [""] }
+              }
+            }],
+            "outbounds": [{ "protocol": "freedom" }]
+          }
+          EOF
+          nohup xray-server/xray run -c xray-server.json > xray-server.out 2>&1 &
+          sleep 2
+          cat xray-server.out
+      - name: Run the tests on Android 14
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash .github/emulator-test.sh
+      # Traffic from the VPN reaches the server by address, not by name, so look for either.
+      - name: The server saw the test's traffic
+        run: |
+          ips=$( (getent ahostsv4 example.com | awk '{print $1}'; curl -fsS -H 'accept: application/dns-json' 'https://1.1.1.1/dns-query?name=example.com&type=A' | grep -oE '"data":"[0-9.]+"' | cut -d'"' -f4) | sort -u)
+          echo "example.com is at: $ips"
+          pattern="example\.com$(for ip in $ips; do printf '|%s:443' "${ip//./[.]}"; done)"
+          grep -cE "$pattern" server.log
+          grep -qE "$pattern" server.log
+      - name: The Xray server saw the Xray test's traffic
+        run: |
+          grep -E "accepted|example" xray-server.log | tail -5
+          grep -qE "accepted .*(example\.com|:443)" xray-server.log
+      - name: Keep the logs
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-logs
+          path: |
+            server.log
+            server.out
+            xray-server.log
+            xray-server.out
+            instrument.txt
+            logcat.txt
+          retention-days: 3
+      - name: Keep the screenshots of every page
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+          retention-days: 7

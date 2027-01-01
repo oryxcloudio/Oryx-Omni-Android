@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="390" viewBox="0 0 1400 390" fill="none">
+  <defs>
+    <linearGradient id="gfBg" x1="0" y1="0" x2="1400" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060408"/>
+      <stop offset="100%" stop-color="#10060C"/>
+    </linearGradient>
+    <linearGradient id="gfCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B1218"/>
+      <stop offset="100%" stop-color="#100A0E"/>
+    </linearGradient>
+    <path id="gfP1" d="M 358 206 C 414 206, 414 122, 474 122"/>
+    <path id="gfP2" d="M 358 206 L 474 206"/>
+    <path id="gfP3" d="M 358 206 C 414 206, 414 290, 474 290"/>
+    <path id="gfO1" d="M 926 122 C 986 122, 986 206, 1042 206"/>
+    <path id="gfO2" d="M 926 206 L 1042 206"/>
+    <path id="gfO3" d="M 926 290 C 986 290, 986 206, 1042 206"/>
+  </defs>
+  <style><![CDATA[
+    .gfPipe { stroke-dasharray: 6 5; animation: gfDash 1.4s linear infinite; }
+    @keyframes gfDash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }
+  ]]></style>
+
+  <rect x="2" y="2" width="1396" height="386" rx="26" fill="url(#gfBg)" stroke="#FF4769" stroke-opacity="0.3" stroke-width="1.8"/>
+  <text x="700" y="42" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800" letter-spacing="3.5">3D MULTI-HOP CENSORSHIP BYPASS &amp; AUTOMATIC EMERGENCY FAILOVER</text>
+
+  <path d="M 358 206 C 414 206, 414 122, 474 122" stroke="#FF4769" stroke-width="2.2" class="gfPipe" fill="none"/>
+  <path d="M 358 206 L 474 206" stroke="#F5B73B" stroke-width="2.2" class="gfPipe" fill="none"/>
+  <path d="M 358 206 C 414 206, 414 290, 474 290" stroke="#8B92FF" stroke-width="2.2" class="gfPipe" fill="none"/>
+
+  <path d="M 926 122 C 986 122, 986 206, 1042 206" stroke="#2DD4BF" stroke-width="2.2" class="gfPipe" fill="none"/>
+  <path d="M 926 206 L 1042 206" stroke="#2DD4BF" stroke-width="2.2" class="gfPipe" fill="none"/>
+  <path d="M 926 290 C 986 290, 986 206, 1042 206" stroke="#2DD4BF" stroke-width="2.2" class="gfPipe" fill="none"/>
+
+  <circle r="4.5" fill="#FF6B81"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#gfP1"/></animateMotion></circle>
+  <circle r="4.5" fill="#FCD34D"><animateMotion dur="1.4s" begin="0.35s" repeatCount="indefinite"><mpath href="#gfP2"/></animateMotion></circle>
+  <circle r="4.5" fill="#A5B4FC"><animateMotion dur="1.7s" begin="0.7s" repeatCount="indefinite"><mpath href="#gfP3"/></animateMotion></circle>
+  <circle r="4.5" fill="#2DD4BF"><animateMotion dur="1.5s" begin="0.2s" repeatCount="indefinite"><mpath href="#gfO1"/></animateMotion></circle>
+  <circle r="4.5" fill="#2DD4BF"><animateMotion dur="1.3s" begin="0.5s" repeatCount="indefinite"><mpath href="#gfO2"/></animateMotion></circle>
+  <circle r="4.5" fill="#2DD4BF"><animateMotion dur="1.6s" begin="0.9s" repeatCount="indefinite"><mpath href="#gfO3"/></animateMotion></circle>
+
+  <rect x="60" y="138" width="302" height="150" rx="22" fill="#4E0A1B" opacity="0.7"/>
+  <rect x="52" y="130" width="302" height="150" rx="22" fill="url(#gfCard)" stroke="#FF4769" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="203" y="178" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="800">Android Device</text>
+  <text x="203" y="208" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12.5">Filtered / DPI ISP</text>
+  <text x="203" y="242" text-anchor="middle" fill="#A5979C" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13">Zero Configs Needed</text>
+
+  <rect x="480" y="92" width="452" height="72" rx="16" fill="#4E0A1B" opacity="0.7"/>
+  <rect x="474" y="86" width="452" height="72" rx="16" fill="url(#gfCard)" stroke="#FF4769" stroke-opacity="0.58" stroke-width="1.4"/>
+  <text x="498" y="116" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13" font-weight="800">1. Fast Built-in Ways</text>
+  <text x="498" y="139" fill="#D5C5C9" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5">WARP MASQUE + SNI Finder • Lantern • Firefox VPN</text>
+
+  <rect x="480" y="176" width="452" height="72" rx="16" fill="#4A320A" opacity="0.7"/>
+  <rect x="474" y="170" width="452" height="72" rx="16" fill="url(#gfCard)" stroke="#F5B73B" stroke-opacity="0.55" stroke-width="1.4"/>
+  <text x="498" y="200" fill="#FCD34D" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13" font-weight="800">2. Multi-Hop Relay Stack</text>
+  <text x="498" y="223" fill="#D5C5C9" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5">Psiphon (12 Regions) • Opera • VeePN • 1VPN • VPN Gate</text>
+
+  <rect x="480" y="260" width="452" height="72" rx="16" fill="#1E2154" opacity="0.7"/>
+  <rect x="474" y="254" width="452" height="72" rx="16" fill="url(#gfCard)" stroke="#8B92FF" stroke-opacity="0.55" stroke-width="1.4"/>
+  <text x="498" y="284" fill="#A5B4FC" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13" font-weight="800">3. Emergency &amp; Pro Chain</text>
+  <text x="498" y="307" fill="#D5C5C9" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5">Tor (obfs4 / Snowflake) • Proton WireGuard • Auto-Free</text>
+
+  <rect x="1050" y="138" width="302" height="150" rx="22" fill="#0A3A36" opacity="0.75"/>
+  <rect x="1042" y="130" width="302" height="150" rx="22" fill="url(#gfCard)" stroke="#2DD4BF" stroke-opacity="0.65" stroke-width="1.6"/>
+  <circle cx="1193" cy="156" r="5.5" fill="#2DD4BF"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.7s" repeatCount="indefinite"/></circle>
+  <text x="1193" y="190" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="800">Open Internet</text>
+  <text x="1193" y="219" text-anchor="middle" fill="#2DD4BF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12.5">Unrestricted Encrypted Exit</text>
+  <text x="1193" y="250" text-anchor="middle" fill="#A5979C" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13">Telegram • YouTube • Global Web</text>
+</svg>

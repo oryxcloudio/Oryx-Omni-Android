@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="470" viewBox="0 0 1400 470" fill="none">
+  <defs>
+    <linearGradient id="fBg" x1="0" y1="0" x2="1400" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060408"/>
+      <stop offset="100%" stop-color="#10060B"/>
+    </linearGradient>
+    <linearGradient id="fCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B1218"/>
+      <stop offset="100%" stop-color="#100A0E"/>
+    </linearGradient>
+    <linearGradient id="fSweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FF5A76" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="fClip"><rect x="2" y="2" width="1396" height="466" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#fClip)">
+    <rect x="0" y="0" width="1400" height="470" fill="url(#fBg)"/>
+    <rect x="-360" y="0" width="320" height="470" fill="url(#fSweep)" transform="skewX(-16)">
+      <animate attributeName="x" values="-400;1750" dur="7s" repeatCount="indefinite"/>
+    </rect>
+    <text x="700" y="42" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13" font-weight="800" letter-spacing="3.5">CORE CAPABILITIES • 3D FEATURE MATRIX</text>
+    
+  <g transform="translate(34, 66)">
+    <rect x="6" y="8" width="424" height="168" rx="20" fill="#520A1B" opacity="0.72"/>
+    <rect x="0" y="0" width="424" height="168" rx="20" fill="url(#fCard)" stroke="#FF4769" stroke-opacity="0.44" stroke-width="1.4"/>
+    <line x1="24" y1="1.5" x2="400" y2="1.5" stroke="#FF4769" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="400" cy="24" r="4" fill="#FF4769">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.6s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="22" y="24" width="48" height="48" rx="14" fill="#520A1B"/>
+    <rect x="20" y="20" width="48" height="48" rx="14" fill="#FF4769" fill-opacity="0.18" stroke="#FF4769" stroke-opacity="0.72" stroke-width="1.3"/>
+    <text x="44" y="51" text-anchor="middle" fill="#FF4769" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="700">⚡</text>
+    <text x="82" y="40" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800">Multi-Core Engine</text>
+    <text x="82" y="61" fill="#FF4769" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11.5" font-weight="700">sing-box 1.14.4 + Xray 26.10</text>
+    <text x="22" y="106" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Auto-routing for VLESS REALITY, XHTTP,</text>
+    <text x="22" y="130" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">VMess, Trojan, SS, Hysteria2 &amp; TUIC.</text>
+  </g>
+  <g transform="translate(486, 66)">
+    <rect x="6" y="8" width="424" height="168" rx="20" fill="#0A3A36" opacity="0.72"/>
+    <rect x="0" y="0" width="424" height="168" rx="20" fill="url(#fCard)" stroke="#2DD4BF" stroke-opacity="0.44" stroke-width="1.4"/>
+    <line x1="24" y1="1.5" x2="400" y2="1.5" stroke="#2DD4BF" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="400" cy="24" r="4" fill="#2DD4BF">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.6s" begin="0.45s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="22" y="24" width="48" height="48" rx="14" fill="#0A3A36"/>
+    <rect x="20" y="20" width="48" height="48" rx="14" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-opacity="0.72" stroke-width="1.3"/>
+    <text x="44" y="51" text-anchor="middle" fill="#2DD4BF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="700">★</text>
+    <text x="82" y="40" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800">10+ Free Built-in Ways</text>
+    <text x="82" y="61" fill="#2DD4BF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11.5" font-weight="700">Zero-Config Anti-Censorship</text>
+    <text x="22" y="106" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Cloudflare WARP, Psiphon, Firefox VPN,</text>
+    <text x="22" y="130" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Lantern, Tor, Proton, Opera &amp; VeePN.</text>
+  </g>
+  <g transform="translate(938, 66)">
+    <rect x="6" y="8" width="424" height="168" rx="20" fill="#1E2154" opacity="0.72"/>
+    <rect x="0" y="0" width="424" height="168" rx="20" fill="url(#fCard)" stroke="#8B92FF" stroke-opacity="0.44" stroke-width="1.4"/>
+    <line x1="24" y1="1.5" x2="400" y2="1.5" stroke="#8B92FF" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="400" cy="24" r="4" fill="#8B92FF">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.6s" begin="0.90s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="22" y="24" width="48" height="48" rx="14" fill="#1E2154"/>
+    <rect x="20" y="20" width="48" height="48" rx="14" fill="#8B92FF" fill-opacity="0.18" stroke="#8B92FF" stroke-opacity="0.72" stroke-width="1.3"/>
+    <text x="44" y="51" text-anchor="middle" fill="#8B92FF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="700">◈</text>
+    <text x="82" y="40" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800">4 Themes &amp; 3 Core Shapes</text>
+    <text x="82" y="61" fill="#8B92FF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11.5" font-weight="700">Instant Live Personalization</text>
+    <text x="22" y="106" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Ruby, Oryx, Cyberpunk &amp; AMOLED themes</text>
+    <text x="22" y="130" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">with Circle, Shield &amp; Black Hole buttons.</text>
+  </g>
+  <g transform="translate(34, 260)">
+    <rect x="6" y="8" width="424" height="168" rx="20" fill="#0B3B2B" opacity="0.72"/>
+    <rect x="0" y="0" width="424" height="168" rx="20" fill="url(#fCard)" stroke="#34D399" stroke-opacity="0.44" stroke-width="1.4"/>
+    <line x1="24" y1="1.5" x2="400" y2="1.5" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="400" cy="24" r="4" fill="#34D399">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.6s" begin="1.35s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="22" y="24" width="48" height="48" rx="14" fill="#0B3B2B"/>
+    <rect x="20" y="20" width="48" height="48" rx="14" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-opacity="0.72" stroke-width="1.3"/>
+    <text x="44" y="51" text-anchor="middle" fill="#34D399" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="700">❖</text>
+    <text x="82" y="40" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800">Ad Blocker &amp; Fast DoH</text>
+    <text x="82" y="61" fill="#34D399" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11.5" font-weight="700">Built-in Protection &amp; Speed</text>
+    <text x="22" y="106" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Blocks global &amp; Iranian ads + Cloudflare,</text>
+    <text x="22" y="130" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Google &amp; AdGuard DoH DNS presets.</text>
+  </g>
+  <g transform="translate(486, 260)">
+    <rect x="6" y="8" width="424" height="168" rx="20" fill="#4D0F1E" opacity="0.72"/>
+    <rect x="0" y="0" width="424" height="168" rx="20" fill="url(#fCard)" stroke="#FF6B81" stroke-opacity="0.44" stroke-width="1.4"/>
+    <line x1="24" y1="1.5" x2="400" y2="1.5" stroke="#FF6B81" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="400" cy="24" r="4" fill="#FF6B81">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.6s" begin="1.80s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="22" y="24" width="48" height="48" rx="14" fill="#4D0F1E"/>
+    <rect x="20" y="20" width="48" height="48" rx="14" fill="#FF6B81" fill-opacity="0.18" stroke="#FF6B81" stroke-opacity="0.72" stroke-width="1.3"/>
+    <text x="44" y="51" text-anchor="middle" fill="#FF6B81" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="700">◎</text>
+    <text x="82" y="40" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800">Live 3D Map &amp; Stats</text>
+    <text x="82" y="61" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11.5" font-weight="700">GPU-Accelerated Telemetry</text>
+    <text x="22" y="106" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Dot-matrix world map, exit IP &amp; latency,</text>
+    <text x="22" y="130" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">plus persistent Today / 7d / 30d analytics.</text>
+  </g>
+  <g transform="translate(938, 260)">
+    <rect x="6" y="8" width="424" height="168" rx="20" fill="#4A320A" opacity="0.72"/>
+    <rect x="0" y="0" width="424" height="168" rx="20" fill="url(#fCard)" stroke="#F5B73B" stroke-opacity="0.44" stroke-width="1.4"/>
+    <line x1="24" y1="1.5" x2="400" y2="1.5" stroke="#F5B73B" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="400" cy="24" r="4" fill="#F5B73B">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.6s" begin="2.25s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="22" y="24" width="48" height="48" rx="14" fill="#4A320A"/>
+    <rect x="20" y="20" width="48" height="48" rx="14" fill="#F5B73B" fill-opacity="0.18" stroke="#F5B73B" stroke-opacity="0.72" stroke-width="1.3"/>
+    <text x="44" y="51" text-anchor="middle" fill="#F5B73B" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="700">⇄</text>
+    <text x="82" y="40" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18.5" font-weight="800">Smart Controls &amp; Lock</text>
+    <text x="82" y="61" fill="#F5B73B" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11.5" font-weight="700">Engineered for Daily Flow</text>
+    <text x="22" y="106" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Per-App split tunneling, Sleep Timer,</text>
+    <text x="22" y="130" fill="#CFC0C5" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Shake-to-Connect, Auto-Connect &amp; PIN Lock.</text>
+  </g>
+  </g>
+  <rect x="2" y="2" width="1396" height="466" rx="26" fill="none" stroke="#FF4769" stroke-opacity="0.32" stroke-width="1.8"/>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="370" viewBox="0 0 1400 370" fill="none">
+  <defs>
+    <linearGradient id="gaBg" x1="0" y1="0" x2="1400" y2="370" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060408"/>
+      <stop offset="100%" stop-color="#10060C"/>
+    </linearGradient>
+    <linearGradient id="gaCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B1218"/>
+      <stop offset="100%" stop-color="#100A0E"/>
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    .gaFlow { stroke-dasharray: 6 5; animation: gaD 1.3s linear infinite; }
+    @keyframes gaD { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }
+  ]]></style>
+
+  <rect x="2" y="2" width="1396" height="366" rx="26" fill="url(#gaBg)" stroke="#FF4769" stroke-opacity="0.3" stroke-width="1.8"/>
+  <text x="700" y="42" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800" letter-spacing="3.5">3D PER-APP TRAFFIC SPLITTER &amp; BUILT-IN ULTRA TOOLS</text>
+
+  <rect x="54" y="80" width="628" height="256" rx="22" fill="#4E0A1B" opacity="0.65"/>
+  <rect x="46" y="72" width="628" height="256" rx="22" fill="url(#gaCard)" stroke="#FF4769" stroke-opacity="0.48" stroke-width="1.4"/>
+  <text x="74" y="110" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="800">Per-App Traffic Splitter</text>
+
+  <rect x="74" y="132" width="210" height="52" rx="12" fill="#2B0A14" stroke="#FF4769" stroke-opacity="0.58"/>
+  <text x="179" y="163" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Telegram / YouTube</text>
+  <line x1="284" y1="158" x2="424" y2="158" stroke="#FF4769" stroke-width="2.4" class="gaFlow"/>
+  <circle cy="158" r="4.2" fill="#FF6B81"><animate attributeName="cx" values="288;420" dur="1.4s" repeatCount="indefinite"/></circle>
+  <rect x="424" y="132" width="222" height="52" rx="12" fill="#E11D48" fill-opacity="0.28" stroke="#FF5A76"/>
+  <text x="535" y="163" text-anchor="middle" fill="#FF9AAA" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12.5" font-weight="800">ENCRYPTED TUNNEL</text>
+
+  <rect x="74" y="204" width="210" height="52" rx="12" fill="#0B2521" stroke="#2DD4BF" stroke-opacity="0.52"/>
+  <text x="179" y="235" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Banking / Snapp / .ir</text>
+  <line x1="284" y1="230" x2="424" y2="230" stroke="#2DD4BF" stroke-width="2.4" class="gaFlow"/>
+  <circle cy="230" r="4.2" fill="#2DD4BF"><animate attributeName="cx" values="288;420" dur="1.4s" begin="0.4s" repeatCount="indefinite"/></circle>
+  <rect x="424" y="204" width="222" height="52" rx="12" fill="#2DD4BF" fill-opacity="0.2" stroke="#2DD4BF"/>
+  <text x="535" y="235" text-anchor="middle" fill="#5EEAD4" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12.5" font-weight="800">DIRECT ISP (BYPASS)</text>
+
+  <text x="74" y="298" fill="#A5979C" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12">✓ Zero banking IP blocks • Battery-friendly background service</text>
+
+  <rect x="726" y="80" width="628" height="256" rx="22" fill="#0A3A36" opacity="0.65"/>
+  <rect x="718" y="72" width="628" height="256" rx="22" fill="url(#gaCard)" stroke="#2DD4BF" stroke-opacity="0.46" stroke-width="1.4"/>
+  <text x="746" y="110" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="800">Tools &amp; Personalization Suite</text>
+
+  <rect x="746" y="132" width="276" height="78" rx="14" fill="#140D13" stroke="#FF4769" stroke-opacity="0.42"/>
+  <text x="766" y="162" fill="#FF6B81" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800">4 Themes &amp; 3 Shapes</text>
+  <text x="766" y="188" fill="#A5979C" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5">Ruby, Oryx, Cyber, AMOLED</text>
+
+  <rect x="1042" y="132" width="276" height="78" rx="14" fill="#140D13" stroke="#2DD4BF" stroke-opacity="0.42"/>
+  <text x="1062" y="162" fill="#2DD4BF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800">Ad Blocker + DoH DNS</text>
+  <text x="1062" y="188" fill="#A5979C" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5">AdGuard, Cloudflare, Google</text>
+
+  <rect x="746" y="226" width="276" height="78" rx="14" fill="#140D13" stroke="#8B92FF" stroke-opacity="0.42"/>
+  <text x="766" y="256" fill="#A5B4FC" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800">Sleep Timer &amp; Shake</text>
+  <text x="766" y="282" fill="#A5979C" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5">15m–2h auto-off &amp; gesture</text>
+
+  <rect x="1042" y="226" width="276" height="78" rx="14" fill="#140D13" stroke="#F5B73B" stroke-opacity="0.42"/>
+  <text x="1062" y="256" fill="#FCD34D" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="800">App Lock &amp; Live Stats</text>
+  <text x="1062" y="282" fill="#A5979C" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="12.5">PIN/Biometric + 30d history</text>
+</svg>

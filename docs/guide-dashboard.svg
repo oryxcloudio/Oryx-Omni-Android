@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420" fill="none">
+  <defs>
+    <linearGradient id="gdBg" x1="0" y1="0" x2="1400" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060408"/>
+      <stop offset="100%" stop-color="#10060C"/>
+    </linearGradient>
+    <linearGradient id="gdCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B1218"/>
+      <stop offset="100%" stop-color="#100A0E"/>
+    </linearGradient>
+    <radialGradient id="gdOrb" cx="46%" cy="26%" r="74%">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="52%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#043A2C"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="2" y="2" width="1396" height="416" rx="26" fill="url(#gdBg)" stroke="#FF4769" stroke-opacity="0.3" stroke-width="1.8"/>
+  <text x="700" y="42" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800" letter-spacing="3.5">3D DASHBOARD CORE &amp; INTELLIGENT ANDROID ROUTING MODES</text>
+
+  <rect x="54" y="80" width="336" height="304" rx="24" fill="#08382F" opacity="0.65"/>
+  <rect x="46" y="72" width="336" height="304" rx="24" fill="url(#gdCard)" stroke="#2DD4BF" stroke-opacity="0.52" stroke-width="1.5"/>
+  <g transform="translate(214, 206)">
+    <ellipse cx="0" cy="96" rx="76" ry="14" fill="#2DD4BF" fill-opacity="0.24"/>
+    <circle cx="0" cy="0" r="96" fill="#2DD4BF" fill-opacity="0.14">
+      <animate attributeName="r" values="88;102;88" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="88" stroke="#2DD4BF" stroke-opacity="0.6" stroke-width="1.6" stroke-dasharray="6 6">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="15s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="74" fill="url(#gdOrb)" stroke="#99F6E4" stroke-width="2.6"/>
+    <path d="M 0 -28 L 0 -11" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M -13 -21 A 16 16 0 1 0 13 -21" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+    <text x="0" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="15.5" font-weight="900">PROTECTED</text>
+    <text x="0" y="45" text-anchor="middle" fill="#CCFBF1" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12">14:28 • 64 ms</text>
+  </g>
+  <circle cx="122" cy="346" r="4.5" fill="#2DD4BF"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/></circle>
+  <text x="220" y="351" text-anchor="middle" fill="#2DD4BF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="700">Live Health Check Active</text>
+
+  <g transform="translate(418, 72)">
+    <rect x="6" y="7" width="454" height="140" rx="20" fill="#520A1B" opacity="0.65"/>
+    <rect x="0" y="0" width="454" height="140" rx="20" fill="url(#gdCard)" stroke="#FF4769" stroke-opacity="0.52" stroke-width="1.4"/>
+    <rect x="22" y="22" width="76" height="24" rx="12" fill="#E11D48" fill-opacity="0.3"/>
+    <text x="60" y="38" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="10.5" font-weight="800">MODE 1</text>
+    <text x="112" y="40" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="800">Full VPN (Android TUN)</text>
+    <text x="22" y="78" fill="#D2C2C6" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Routes all TCP &amp; UDP system traffic securely</text>
+    <text x="22" y="108" fill="#9E9EA8" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11.5">Zero DNS leaks • Quick Settings Tile toggle</text>
+
+    <rect x="484" y="7" width="454" height="140" rx="20" fill="#0A3A36" opacity="0.65"/>
+    <rect x="478" y="0" width="454" height="140" rx="20" fill="url(#gdCard)" stroke="#2DD4BF" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="500" y="22" width="76" height="24" rx="12" fill="#2DD4BF" fill-opacity="0.22"/>
+    <text x="538" y="38" text-anchor="middle" fill="#2DD4BF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="10.5" font-weight="800">MODE 2</text>
+    <text x="590" y="40" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="800">Per-App Split Tunneling</text>
+    <text x="500" y="78" fill="#D2C2C6" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Choose exact apps for VPN; keep banking direct</text>
+    <text x="500" y="108" fill="#9E9EA8" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11.5">Async icon loader • Zero scroll lag</text>
+
+    <rect x="6" y="169" width="454" height="140" rx="20" fill="#1E2154" opacity="0.65"/>
+    <rect x="0" y="162" width="454" height="140" rx="20" fill="url(#gdCard)" stroke="#8B92FF" stroke-opacity="0.48" stroke-width="1.4"/>
+    <rect x="22" y="184" width="76" height="24" rx="12" fill="#8B92FF" fill-opacity="0.22"/>
+    <text x="60" y="200" text-anchor="middle" fill="#A5B4FC" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="10.5" font-weight="800">SHIELD</text>
+    <text x="112" y="202" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="800">Ad Blocker &amp; Fast DoH</text>
+    <text x="22" y="240" fill="#D2C2C6" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">Blocks ads &amp; trackers directly in sing-box</text>
+    <text x="22" y="270" fill="#9E9EA8" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11.5">Cloudflare • Google • AdGuard • Geo Bypass</text>
+
+    <rect x="484" y="169" width="454" height="140" rx="20" fill="#4A320A" opacity="0.65"/>
+    <rect x="478" y="162" width="454" height="140" rx="20" fill="url(#gdCard)" stroke="#F5B73B" stroke-opacity="0.48" stroke-width="1.4"/>
+    <rect x="500" y="184" width="76" height="24" rx="12" fill="#F5B73B" fill-opacity="0.22"/>
+    <text x="538" y="200" text-anchor="middle" fill="#FCD34D" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="10.5" font-weight="800">ULTRA</text>
+    <text x="590" y="202" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="800">Themes, Timer &amp; Shake</text>
+    <text x="500" y="240" fill="#D2C2C6" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14">4 Live Themes, 3 Button Shapes &amp; Sleep Timer</text>
+    <text x="500" y="270" fill="#9E9EA8" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11.5">Auto-Connect • Shake-to-Toggle • App Lock</text>
+  </g>
+</svg>

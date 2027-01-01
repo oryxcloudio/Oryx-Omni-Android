@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="460" viewBox="0 0 1400 460" fill="none">
+  <defs>
+    <linearGradient id="aBg" x1="0" y1="0" x2="1400" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060408"/>
+      <stop offset="100%" stop-color="#11060C"/>
+    </linearGradient>
+    <radialGradient id="aGlow" cx="670" cy="240" r="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF1E42" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#060408" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B1117"/>
+      <stop offset="100%" stop-color="#10090E"/>
+    </linearGradient>
+    <linearGradient id="aCoreTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A0B1B"/>
+      <stop offset="100%" stop-color="#1B060D"/>
+    </linearGradient>
+    <path id="apIn" d="M 378 242 L 496 242"/>
+    <path id="apO1" d="M 844 216 C 902 216, 902 128, 962 128"/>
+    <path id="apO2" d="M 844 242 L 962 242"/>
+    <path id="apO3" d="M 844 268 C 902 268, 902 356, 962 356"/>
+    <clipPath id="aClip"><rect x="2" y="2" width="1396" height="456" rx="26"/></clipPath>
+  </defs>
+  <style><![CDATA[
+    .aPipe { stroke-dasharray: 7 5; animation: aFlow 1.3s linear infinite; }
+    @keyframes aFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -24; } }
+  ]]></style>
+
+  <g clip-path="url(#aClip)">
+    <rect x="0" y="0" width="1400" height="460" fill="url(#aBg)"/>
+    <line x1="143.0" y1="290" x2="-646.2" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="212.6" y1="290" x2="-477.9" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="282.2" y1="290" x2="-309.6" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="351.9" y1="290" x2="-141.3" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="421.5" y1="290" x2="26.9" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="491.1" y1="290" x2="195.2" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="560.7" y1="290" x2="363.5" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="630.4" y1="290" x2="531.7" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="700.0" y1="290" x2="700.0" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="769.6" y1="290" x2="868.3" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="839.3" y1="290" x2="1036.5" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="908.9" y1="290" x2="1204.8" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="978.5" y1="290" x2="1373.1" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="1048.1" y1="290" x2="1541.3" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="1117.8" y1="290" x2="1709.6" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="1187.4" y1="290" x2="1877.9" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="1257.0" y1="290" x2="2046.2" y2="460" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="0" y1="290.0" x2="1400" y2="290.0" stroke="#FF2E55" stroke-opacity="0.06" stroke-width="1"/>
+    <line x1="0" y1="298.8" x2="1400" y2="298.8" stroke="#FF2E55" stroke-opacity="0.07" stroke-width="1"/>
+    <line x1="0" y1="317.7" x2="1400" y2="317.7" stroke="#FF2E55" stroke-opacity="0.08" stroke-width="1"/>
+    <line x1="0" y1="344.2" x2="1400" y2="344.2" stroke="#FF2E55" stroke-opacity="0.10" stroke-width="1"/>
+    <line x1="0" y1="377.1" x2="1400" y2="377.1" stroke="#FF2E55" stroke-opacity="0.12" stroke-width="1"/>
+    <line x1="0" y1="415.8" x2="1400" y2="415.8" stroke="#FF2E55" stroke-opacity="0.15" stroke-width="1"/>
+    <line x1="0" y1="460.0" x2="1400" y2="460.0" stroke="#FF2E55" stroke-opacity="0.18" stroke-width="1"/>
+    <rect x="0" y="0" width="1400" height="460" fill="url(#aGlow)">
+      <animate attributeName="opacity" values="0.65;1;0.65" dur="3.4s" repeatCount="indefinite"/>
+    </rect>
+
+    <text x="700" y="42" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800" letter-spacing="3.5">3D ENCRYPTED MULTI-CORE ANDROID ROUTING PIPELINE</text>
+
+    <path d="M 378 242 L 496 242" stroke="#FF4769" stroke-width="2.6" class="aPipe"/>
+    <path d="M 844 216 C 902 216, 902 128, 962 128" stroke="#FF4769" stroke-width="2.4" class="aPipe" fill="none"/>
+    <path d="M 844 242 L 962 242" stroke="#2DD4BF" stroke-width="2.4" class="aPipe" fill="none"/>
+    <path d="M 844 268 C 902 268, 902 356, 962 356" stroke="#8B92FF" stroke-width="2.4" class="aPipe" fill="none"/>
+
+    <circle r="5" fill="#FFFFFF"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#apIn"/></animateMotion></circle>
+    <circle r="4.5" fill="#FF5A76"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#apO1"/></animateMotion></circle>
+    <circle r="4.5" fill="#2DD4BF"><animateMotion dur="1.3s" begin="0.3s" repeatCount="indefinite"><mpath href="#apO2"/></animateMotion></circle>
+    <circle r="4.5" fill="#8B92FF"><animateMotion dur="1.6s" begin="0.6s" repeatCount="indefinite"><mpath href="#apO3"/></animateMotion></circle>
+
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5; 0 0" dur="4.4s" repeatCount="indefinite"/>
+      <rect x="64" y="176" width="318" height="148" rx="22" fill="#470A18" opacity="0.72"/>
+      <rect x="56" y="168" width="318" height="148" rx="22" fill="url(#aCard)" stroke="#FF4769" stroke-opacity="0.52" stroke-width="1.5"/>
+      <text x="215" y="212" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="21" font-weight="800">Oryx Omni Android</text>
+      <text x="215" y="242" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12.5" font-weight="700">Compose UI + VpnService</text>
+      <text x="215" y="276" text-anchor="middle" fill="#B5A3A9" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5">TUN • Per-App • AdBlock • DoH</text>
+    </g>
+
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7; 0 0" dur="3.8s" repeatCount="indefinite"/>
+      <ellipse cx="670" cy="368" rx="165" ry="26" fill="#FF1E42" fill-opacity="0.24"/>
+      <rect x="504" y="156" width="344" height="186" rx="24" fill="#6B0A22" opacity="0.8"/>
+      <rect x="496" y="146" width="344" height="186" rx="24" fill="url(#aCoreTop)" stroke="#FF4769" stroke-width="2.2">
+        <animate attributeName="stroke-opacity" values="0.55;1;0.55" dur="2.4s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="606" y="164" width="124" height="26" rx="13" fill="#E11D48" fill-opacity="0.4"/>
+      <text x="668" y="181" text-anchor="middle" fill="#FFA4B3" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11" font-weight="800">3D CORE ENGINE</text>
+      <text x="668" y="224" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="25" font-weight="900">Oryx Multi-Core</text>
+      <text x="668" y="256" text-anchor="middle" fill="#F8DCE2" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13" font-weight="700">sing-box 1.14.4 + Xray 26.10</text>
+      <text x="668" y="290" text-anchor="middle" fill="#C4B0B6" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13">Geo Bypass • DoH • Ad Reject • Multi-Hop</text>
+    </g>
+
+    <g>
+      <rect x="968" y="92" width="382" height="82" rx="16" fill="#4E0A1B" opacity="0.7"/>
+      <rect x="962" y="86" width="382" height="82" rx="16" fill="url(#aCard)" stroke="#FF4769" stroke-opacity="0.55" stroke-width="1.4"/>
+      <text x="1153" y="121" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="800">VLESS / REALITY / XHTTP</text>
+      <text x="1153" y="146" text-anchor="middle" fill="#BFA9AF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12">XTLS Vision • uTLS • Anti-DPI Fragment</text>
+
+      <rect x="968" y="206" width="382" height="82" rx="16" fill="#0A3A36" opacity="0.7"/>
+      <rect x="962" y="200" width="382" height="82" rx="16" fill="url(#aCard)" stroke="#2DD4BF" stroke-opacity="0.55" stroke-width="1.4"/>
+      <text x="1153" y="235" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="800">VMess / Trojan / Hysteria2 / TUIC</text>
+      <text x="1153" y="260" text-anchor="middle" fill="#BFA9AF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12">QUIC UDP • Shadowsocks • Subscriptions</text>
+
+      <rect x="968" y="320" width="382" height="82" rx="16" fill="#1F2256" opacity="0.7"/>
+      <rect x="962" y="314" width="382" height="82" rx="16" fill="url(#aCard)" stroke="#8B92FF" stroke-opacity="0.55" stroke-width="1.4"/>
+      <text x="1153" y="349" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="800">WARP / Psiphon / Tor / Lantern / Proton</text>
+      <text x="1153" y="374" text-anchor="middle" fill="#BFA9AF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12">MASQUE • SNI Finder • Firefox • Free Ways</text>
+    </g>
+  </g>
+  <rect x="2" y="2" width="1396" height="456" rx="26" fill="none" stroke="#FF4769" stroke-opacity="0.32" stroke-width="1.8"/>
+</svg>

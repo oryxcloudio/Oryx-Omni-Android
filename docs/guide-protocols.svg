@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="440" viewBox="0 0 1400 440" fill="none">
+  <defs>
+    <linearGradient id="gpBg" x1="0" y1="0" x2="1400" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060408"/>
+      <stop offset="100%" stop-color="#10060C"/>
+    </linearGradient>
+    <linearGradient id="gpRow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#201018"/>
+      <stop offset="100%" stop-color="#120A0F"/>
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    .gpPipe { stroke-dasharray: 5 4; animation: gpF 1.5s linear infinite; }
+    @keyframes gpF { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -18; } }
+  ]]></style>
+
+  <rect x="2" y="2" width="1396" height="436" rx="26" fill="url(#gpBg)" stroke="#FF4769" stroke-opacity="0.3" stroke-width="1.8"/>
+  <text x="700" y="42" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800" letter-spacing="3.5">3D ISOMETRIC PROTOCOL TOWER &amp; UPSTREAM OPEN-SOURCE CORES</text>
+
+  <ellipse cx="256" cy="390" rx="172" ry="30" fill="#FF1E42" fill-opacity="0.22"/>
+
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -8; 0 0" dur="4s" repeatCount="indefinite"/>
+    <polygon points="88,326 256,368 256,386 88,344" fill="#4A3008" stroke="#FCD34D" stroke-opacity="0.51" stroke-width="1"/>
+    <polygon points="256,368 424,326 424,344 256,386" fill="#2B1B04" stroke="#FCD34D" stroke-opacity="0.42" stroke-width="1"/>
+    <polygon points="256,284 424,326 256,368 88,326" fill="#6E4A10" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"/>
+    <text x="256" y="331" text-anchor="middle" fill="#FEF3C7" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="800">TOR + NATIVE GO</text>
+
+    <polygon points="88,250 256,292 256,310 88,268" fill="#25286B" stroke="#A5B4FC" stroke-opacity="0.51" stroke-width="1"/>
+    <polygon points="256,292 424,250 424,268 256,310" fill="#151742" stroke="#A5B4FC" stroke-opacity="0.42" stroke-width="1"/>
+    <polygon points="256,208 424,250 256,292 88,250" fill="#3B3F9E" stroke="#A5B4FC" stroke-opacity="0.85" stroke-width="1.4"/>
+    <text x="256" y="255" text-anchor="middle" fill="#E0E7FF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="800">AETHER + LANTERN</text>
+
+    <polygon points="88,174 256,216 256,234 88,192" fill="#0A504B" stroke="#5EEAD4" stroke-opacity="0.54" stroke-width="1"/>
+    <polygon points="256,216 424,174 424,192 256,234" fill="#06312E" stroke="#5EEAD4" stroke-opacity="0.45" stroke-width="1"/>
+    <polygon points="256,132 424,174 256,216 88,174" fill="#0F766E" stroke="#5EEAD4" stroke-opacity="0.90" stroke-width="1.4"/>
+    <text x="256" y="179" text-anchor="middle" fill="#CCFBF1" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12" font-weight="800">XRAY-CORE 26.10</text>
+
+    <polygon points="88,98 256,140 256,158 88,116" fill="#880D2B" stroke="#FF8DA1" stroke-opacity="0.57" stroke-width="1"/>
+    <polygon points="256,140 424,98 424,116 256,158" fill="#520719" stroke="#FF8DA1" stroke-opacity="0.47" stroke-width="1"/>
+    <polygon points="256,56 424,98 256,140 88,98" fill="#BE123C" stroke="#FF8DA1" stroke-opacity="0.95" stroke-width="1.4"/>
+    <text x="256" y="103" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="12.5" font-weight="900">SING-BOX 1.14.4</text>
+  </g>
+
+  <line x1="432" y1="108" x2="514" y2="108" stroke="#FF5A76" stroke-width="2" class="gpPipe"/>
+  <line x1="432" y1="186" x2="514" y2="186" stroke="#2DD4BF" stroke-width="2" class="gpPipe"/>
+  <line x1="432" y1="264" x2="514" y2="264" stroke="#8B92FF" stroke-width="2" class="gpPipe"/>
+  <line x1="432" y1="342" x2="514" y2="342" stroke="#F5B73B" stroke-width="2" class="gpPipe"/>
+
+  <g transform="translate(514, 76)">
+    <rect x="6" y="6" width="836" height="66" rx="16" fill="#4E0A1B" opacity="0.68"/>
+    <rect x="0" y="0" width="836" height="66" rx="16" fill="url(#gpRow)" stroke="#FF4769" stroke-opacity="0.58" stroke-width="1.3"/>
+    <text x="22" y="28" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800">sing-box 1.14.4 (libbox.aar)</text>
+    <text x="22" y="51" fill="#D5C5C9" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5">Primary Android TUN Engine • VLESS, VMess, Trojan, SS, Hysteria2, TUIC, AdBlock &amp; DoH</text>
+
+    <rect x="6" y="84" width="836" height="66" rx="16" fill="#0A3A36" opacity="0.68"/>
+    <rect x="0" y="78" width="836" height="66" rx="16" fill="url(#gpRow)" stroke="#2DD4BF" stroke-opacity="0.54" stroke-width="1.3"/>
+    <text x="22" y="106" fill="#2DD4BF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800">Xray-core 26.10.21 (libxray.so)</text>
+    <text x="22" y="129" fill="#D5C5C9" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5">Dedicated Engine for VLESS XHTTP, REALITY, Post-Quantum Encryption &amp; Packet Fragment</text>
+
+    <rect x="6" y="162" width="836" height="66" rx="16" fill="#1E2154" opacity="0.68"/>
+    <rect x="0" y="156" width="836" height="66" rx="16" fill="url(#gpRow)" stroke="#8B92FF" stroke-opacity="0.52" stroke-width="1.3"/>
+    <text x="22" y="184" fill="#A5B4FC" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800">Aether 2.5.0 + Psiphon + Lantern Radiance</text>
+    <text x="22" y="207" fill="#D5C5C9" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5">Free Cloudflare WARP (MASQUE H2/H3 + SNI Finder), 12-Region Psiphon &amp; Lantern Core</text>
+
+    <rect x="6" y="240" width="836" height="66" rx="16" fill="#4A320A" opacity="0.68"/>
+    <rect x="0" y="234" width="836" height="66" rx="16" fill="url(#gpRow)" stroke="#F5B73B" stroke-opacity="0.5" stroke-width="1.3"/>
+    <text x="22" y="262" fill="#FCD34D" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800">Tor + lyrebird + Arman Firefox + Native Go</text>
+    <text x="22" y="285" fill="#D5C5C9" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13.5">obfs4 / Snowflake Tor Bridges, Mozilla Proxy, Proton WireGuard, Opera, VeePN &amp; 1VPN</text>
+  </g>
+</svg>

@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" fill="none">
+  <defs>
+    <linearGradient id="scBg" x1="0" y1="0" x2="1400" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060408"/>
+      <stop offset="50%" stop-color="#11060B"/>
+      <stop offset="100%" stop-color="#060408"/>
+    </linearGradient>
+    <radialGradient id="scGlow" cx="700" cy="300" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#060408" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scFloorFade" x1="0" y1="515" x2="0" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080408" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#080408" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#050407" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="chassisSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5E1025"/>
+      <stop offset="50%" stop-color="#2D0914"/>
+      <stop offset="100%" stop-color="#120509"/>
+    </linearGradient>
+    <radialGradient id="orb3d" cx="46%" cy="24%" r="74%">
+      <stop offset="0%" stop-color="#FF6B86"/>
+      <stop offset="48%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#6B051D"/>
+    </radialGradient>
+    <linearGradient id="screenCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191922"/>
+      <stop offset="100%" stop-color="#111117"/>
+    </linearGradient>
+    <linearGradient id="phoneTopAura" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="scClip"><rect x="2" y="2" width="1396" height="696" rx="26"/></clipPath>
+    <path id="scMapArc" d="M 62 346 Q 168 312 268 336"/>
+  </defs>
+
+  <style><![CDATA[
+    .scArc { stroke-dasharray: 6 4; animation: scDash 1.3s linear infinite; }
+    @keyframes scDash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -20; } }
+    .scBlink { animation: scB 1.6s ease-in-out infinite; }
+    @keyframes scB { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+  ]]></style>
+
+  <g clip-path="url(#scClip)">
+    <rect x="0" y="0" width="1400" height="700" fill="url(#scBg)"/>
+    <rect x="0" y="0" width="1400" height="700" fill="url(#scGlow)">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="4.4s" repeatCount="indefinite"/>
+    </rect>
+
+    <line x1="219.2" y1="520" x2="-646.2" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="279.3" y1="520" x2="-477.9" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="339.4" y1="520" x2="-309.6" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="399.5" y1="520" x2="-141.3" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="459.6" y1="520" x2="26.9" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="519.7" y1="520" x2="195.2" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="579.8" y1="520" x2="363.5" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="639.9" y1="520" x2="531.7" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="700.0" y1="520" x2="700.0" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="760.1" y1="520" x2="868.3" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="820.2" y1="520" x2="1036.5" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="880.3" y1="520" x2="1204.8" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="940.4" y1="520" x2="1373.1" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="1000.5" y1="520" x2="1541.3" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="1060.6" y1="520" x2="1709.6" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="1120.7" y1="520" x2="1877.9" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="1180.8" y1="520" x2="2046.2" y2="700" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="0" y1="520.0" x2="1400" y2="520.0" stroke="#FF2E55" stroke-opacity="0.07" stroke-width="1"/>
+    <line x1="0" y1="529.4" x2="1400" y2="529.4" stroke="#FF2E55" stroke-opacity="0.08" stroke-width="1"/>
+    <line x1="0" y1="549.4" x2="1400" y2="549.4" stroke="#FF2E55" stroke-opacity="0.09" stroke-width="1"/>
+    <line x1="0" y1="577.4" x2="1400" y2="577.4" stroke="#FF2E55" stroke-opacity="0.11" stroke-width="1"/>
+    <line x1="0" y1="612.2" x2="1400" y2="612.2" stroke="#FF2E55" stroke-opacity="0.14" stroke-width="1"/>
+    <line x1="0" y1="653.2" x2="1400" y2="653.2" stroke="#FF2E55" stroke-opacity="0.17" stroke-width="1"/>
+    <line x1="0" y1="700.0" x2="1400" y2="700.0" stroke="#FF2E55" stroke-opacity="0.20" stroke-width="1"/>
+    <rect x="0" y="515" width="1400" height="185" fill="url(#scFloorFade)"/>
+
+    <ellipse cx="272" cy="636" rx="145" ry="20" fill="#000000" fill-opacity="0.78"/>
+    <ellipse cx="700" cy="650" rx="185" ry="26" fill="#FF1E42" fill-opacity="0.28">
+      <animate attributeName="rx" values="172;196;172" dur="4s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="700" cy="648" rx="150" ry="18" fill="#000000" fill-opacity="0.85"/>
+    <ellipse cx="1128" cy="636" rx="145" ry="20" fill="#000000" fill-opacity="0.78"/>
+
+    <text x="700" y="42" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800" letter-spacing="3.5">3D ULTRA ANDROID SHOWCASE • TOOLS, DASHBOARD &amp; FREE ENGINE</text>
+
+    <!-- LEFT 3D PHONE -->
+    <g transform="translate(128, 96)">
+      <animateTransform attributeName="transform" type="translate" values="128 96; 128 86; 128 96" dur="4.8s" repeatCount="indefinite"/>
+      <rect x="-12" y="8" width="286" height="516" rx="38" fill="url(#chassisSide)" stroke="#FF4769" stroke-opacity="0.4"/>
+      <rect x="0" y="0" width="286" height="516" rx="36" fill="#09090E" stroke="#FF4769" stroke-opacity="0.52" stroke-width="1.8"/>
+      <rect x="106" y="13" width="74" height="10" rx="5" fill="#1C1C26"/>
+
+      <text x="22" y="56" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="16" font-weight="800">Tools &amp; Themes</text>
+      <rect x="210" y="40" width="54" height="24" rx="12" fill="#16161E" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="237" y="56" text-anchor="middle" fill="#E4E4E7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10">Close</text>
+
+      <text x="22" y="88" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11">Color Theme (Live)</text>
+      <rect x="22" y="96" width="56" height="30" rx="10" fill="#E11D48" fill-opacity="0.32" stroke="#FF5A76" stroke-width="1.2"/>
+      <circle cx="34" cy="111" r="3.8" fill="#FF3B5C"/>
+      <text x="53" y="115" text-anchor="middle" fill="#FFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700">Ruby</text>
+
+      <rect x="84" y="96" width="56" height="30" rx="10" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <circle cx="96" cy="111" r="3.8" fill="#7C83FF"/>
+      <text x="115" y="115" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5">Oryx</text>
+
+      <rect x="146" y="96" width="56" height="30" rx="10" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <circle cx="157" cy="111" r="3.8" fill="#34D399"/>
+      <text x="178" y="115" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9">Cyber</text>
+
+      <rect x="208" y="96" width="56" height="30" rx="10" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="236" y="115" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9">AMOLED</text>
+
+      <text x="22" y="150" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11">3D Connect Core Shape</text>
+      <rect x="22" y="158" width="76" height="30" rx="10" fill="#E11D48" fill-opacity="0.28" stroke="#FF5A76"/>
+      <text x="60" y="177" text-anchor="middle" fill="#FFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="700">Circle</text>
+      <rect x="105" y="158" width="76" height="30" rx="10" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="143" y="177" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10">Shield</text>
+      <rect x="188" y="158" width="76" height="30" rx="10" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="226" y="177" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10">Black Hole</text>
+
+      <text x="22" y="212" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11">Fast DoH DNS Server</text>
+      <rect x="22" y="220" width="56" height="28" rx="9" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="50" y="238" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5">Default</text>
+      <rect x="84" y="220" width="64" height="28" rx="9" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="116" y="238" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5">Cloudflare</text>
+      <rect x="154" y="220" width="48" height="28" rx="9" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="178" y="238" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5">Google</text>
+      <rect x="208" y="220" width="56" height="28" rx="9" fill="#2DD4BF" fill-opacity="0.22" stroke="#2DD4BF"/>
+      <text x="236" y="238" text-anchor="middle" fill="#2DD4BF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700">AdGuard</text>
+
+      <text x="22" y="272" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11">Auto-Disconnect Sleep Timer</text>
+      <rect x="22" y="280" width="44" height="26" rx="8" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="44" y="297" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5">Off</text>
+      <rect x="72" y="280" width="44" height="26" rx="8" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="94" y="297" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5">15m</text>
+      <rect x="122" y="280" width="44" height="26" rx="8" fill="#E11D48" fill-opacity="0.28" stroke="#FF5A76"/>
+      <text x="144" y="297" text-anchor="middle" fill="#FFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700">30m</text>
+      <rect x="172" y="280" width="44" height="26" rx="8" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="194" y="297" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5">1h</text>
+      <rect x="222" y="280" width="42" height="26" rx="8" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="243" y="297" text-anchor="middle" fill="#A1A1AA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5">2h</text>
+
+      <g transform="translate(22, 326)">
+        <text x="0" y="15" fill="#FAFAFA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600">Bypass Iranian Sites (.ir)</text>
+        <rect x="206" y="2" width="36" height="19" rx="9.5" fill="#2DD4BF"/>
+        <circle cx="232" cy="11.5" r="6.5" fill="#FFFFFF"/>
+
+        <text x="0" y="51" fill="#FAFAFA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600">Ad Blocker (Global + IR)</text>
+        <rect x="206" y="38" width="36" height="19" rx="9.5" fill="#2DD4BF"/>
+        <circle cx="232" cy="47.5" r="6.5" fill="#FFFFFF"/>
+
+        <text x="0" y="87" fill="#FAFAFA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600">Auto-Connect on Launch</text>
+        <rect x="206" y="74" width="36" height="19" rx="9.5" fill="#E11D48"/>
+        <circle cx="232" cy="83.5" r="6.5" fill="#FFFFFF"/>
+
+        <text x="0" y="123" fill="#FAFAFA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600">Shake Phone to Connect</text>
+        <rect x="206" y="110" width="36" height="19" rx="9.5" fill="#2DD4BF"/>
+        <circle cx="232" cy="119.5" r="6.5" fill="#FFFFFF"/>
+
+        <text x="0" y="159" fill="#FAFAFA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600">Fingerprint / PIN Lock</text>
+        <rect x="206" y="146" width="36" height="19" rx="9.5" fill="#272732"/>
+        <circle cx="216" cy="155.5" r="6.5" fill="#9E9EA8"/>
+      </g>
+    </g>
+
+    <!-- CENTER 3D HERO PHONE -->
+    <g transform="translate(532, 62)">
+      <animateTransform attributeName="transform" type="translate" values="532 62; 532 50; 532 62" dur="4s" repeatCount="indefinite"/>
+      <rect x="-8" y="10" width="352" height="572" rx="44" fill="url(#chassisSide)" stroke="#FF4769" stroke-opacity="0.5"/>
+      <rect x="0" y="0" width="336" height="572" rx="42" fill="#07070A" stroke="#FF4769" stroke-opacity="0.88" stroke-width="2.4"/>
+      <rect x="2" y="2" width="332" height="236" rx="40" fill="url(#phoneTopAura)">
+        <animate attributeName="opacity" values="0.72;1;0.72" dur="3.6s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="128" y="14" width="80" height="11" rx="5.5" fill="#1C1C24"/>
+
+      <image x="20" y="38" width="32" height="32" href="data:image/png;base64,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"/>
+      <text x="60" y="59" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="800">Oryx Omni</text>
+      <text x="234" y="59" text-anchor="middle" fill="#E4E4E7" font-size="13" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif">☰</text>
+      <text x="268" y="59" text-anchor="middle" fill="#E4E4E7" font-size="13" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif">✈</text>
+      <text x="302" y="61" text-anchor="middle" fill="#E4E4E7" font-size="17" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-weight="700">+</text>
+
+      <g transform="translate(168, 158)">
+        <circle cx="0" cy="0" r="80" fill="#E11D48" fill-opacity="0.18">
+          <animate attributeName="r" values="74;84;74" dur="3.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="72" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="5 5">
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="16s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="61" fill="url(#orb3d)" stroke="#FF8DA1" stroke-width="2.6"/>
+        <path d="M 0 -25 L 0 -10" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M -12 -18 A 15 15 0 1 0 12 -18" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+        <text x="0" y="24" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="800">Disconnect</text>
+        <text x="0" y="41" text-anchor="middle" fill="#FFD6DF" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11" font-weight="700">14:28</text>
+      </g>
+
+      <text x="168" y="256" text-anchor="middle" fill="#FF4D6D" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="21" font-weight="800">Connected</text>
+      <text x="168" y="274" text-anchor="middle" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5">Selected: Cloudflare WARP · Fastest</text>
+
+      <rect x="20" y="288" width="296" height="106" rx="18" fill="url(#screenCard)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <rect x="28" y="296" width="280" height="90" rx="12" fill="#0A0A10"/>
+      <path d="M 62 346 Q 168 312 268 336" stroke="#FF5A76" stroke-width="2" class="scArc" fill="none"/>
+      <circle r="3.6" fill="#FFFFFF">
+        <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#scMapArc"/></animateMotion>
+      </circle>
+      <circle cx="62" cy="346" r="4" fill="#FFFFFF"/>
+      <circle cx="268" cy="336" r="4.5" fill="#2DD4BF"/>
+      <circle cx="268" cy="336" r="10" fill="#2DD4BF" fill-opacity="0.28">
+        <animate attributeName="r" values="6;14;6" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.1;0.8" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="64" y="356" width="208" height="24" rx="12" fill="#070709" fill-opacity="0.94" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <circle cx="79" cy="368" r="3.8" fill="#2DD4BF" class="scBlink"/>
+      <text x="174" y="372" text-anchor="middle" fill="#FAFAFA" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600">Germany · Frankfurt • 64 ms</text>
+
+      <text x="22" y="416" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Servers</text>
+      <rect x="172" y="401" width="70" height="22" rx="11" fill="#14141B" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text x="207" y="415" text-anchor="middle" fill="#E4E4E7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5">Locations</text>
+      <rect x="248" y="401" width="68" height="22" rx="11" fill="#14141B" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text x="282" y="415" text-anchor="middle" fill="#E4E4E7" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="9.5">Refresh</text>
+
+      <rect x="20" y="432" width="296" height="82" rx="18" fill="url(#screenCard)" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <circle cx="35" cy="449" r="3.8" fill="#2DD4BF" class="scBlink"/>
+      <text x="46" y="453" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700">Live Usage Stats</text>
+      <text x="304" y="453" text-anchor="end" fill="#FF5A76" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="9.5" font-weight="700">↓ 48.2 Mbps • ↑ 12.1</text>
+
+      <rect x="28" y="464" width="88" height="42" rx="11" fill="#0B0B10" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <text x="72" y="478" text-anchor="middle" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="8.5">Today</text>
+      <text x="72" y="494" text-anchor="middle" fill="#FF5A76" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11" font-weight="700">420 MB</text>
+
+      <rect x="124" y="464" width="88" height="42" rx="11" fill="#0B0B10" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <text x="168" y="478" text-anchor="middle" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="8.5">7 Days</text>
+      <text x="168" y="494" text-anchor="middle" fill="#FF5A76" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11" font-weight="700">3.8 GB</text>
+
+      <rect x="220" y="464" width="88" height="42" rx="11" fill="#0B0B10" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <text x="264" y="478" text-anchor="middle" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="8.5">30 Days</text>
+      <text x="264" y="494" text-anchor="middle" fill="#FF5A76" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="11" font-weight="700">14.2 GB</text>
+
+      <rect x="34" y="524" width="268" height="38" rx="19" fill="#0C0C11" stroke="#FFFFFF" stroke-opacity="0.15"/>
+      <rect x="40" y="529" width="82" height="28" rx="14" fill="#E11D48" fill-opacity="0.3"/>
+      <text x="81" y="547" text-anchor="middle" fill="#FF5A76" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11" font-weight="700">Home</text>
+      <circle cx="152" cy="543" r="5" fill="#9E9EA8" fill-opacity="0.5"/>
+      <circle cx="192" cy="543" r="5" fill="#9E9EA8" fill-opacity="0.5"/>
+      <circle cx="232" cy="543" r="5" fill="#9E9EA8" fill-opacity="0.5"/>
+      <circle cx="272" cy="543" r="5" fill="#9E9EA8" fill-opacity="0.5"/>
+    </g>
+
+    <!-- RIGHT 3D PHONE -->
+    <g transform="translate(986, 96)">
+      <animateTransform attributeName="transform" type="translate" values="986 96; 986 86; 986 96" dur="4.8s" begin="1.1s" repeatCount="indefinite"/>
+      <rect x="12" y="8" width="286" height="516" rx="38" fill="url(#chassisSide)" stroke="#FF4769" stroke-opacity="0.4"/>
+      <rect x="0" y="0" width="286" height="516" rx="36" fill="#09090E" stroke="#FF4769" stroke-opacity="0.52" stroke-width="1.8"/>
+      <rect x="106" y="13" width="74" height="10" rx="5" fill="#1C1C26"/>
+
+      <rect x="22" y="40" width="28" height="28" rx="9" fill="#E11D48"/>
+      <text x="36" y="59" text-anchor="middle" fill="#FFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="700">★</text>
+      <text x="58" y="60" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="16.5" font-weight="800">Free Routes</text>
+
+      <rect x="22" y="84" width="242" height="64" rx="15" fill="url(#screenCard)" stroke="#FF4769" stroke-opacity="0.55"/>
+      <circle cx="44" cy="116" r="11" fill="#2F0B14"/>
+      <text x="44" y="120" text-anchor="middle" fill="#FF5A76" font-size="12" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif">⚡</text>
+      <text x="66" y="110" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Auto Free</text>
+      <text x="66" y="129" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10">Smart failover on any ISP</text>
+      <rect x="208" y="105" width="44" height="20" rx="10" fill="#E11D48" fill-opacity="0.28"/>
+      <text x="230" y="118" text-anchor="middle" fill="#FF6B81" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="9" font-weight="700">AUTO</text>
+
+      <rect x="22" y="158" width="242" height="64" rx="15" fill="url(#screenCard)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <circle cx="44" cy="190" r="11" fill="#1C1C26"/>
+      <text x="44" y="194" text-anchor="middle" fill="#FF6B81" font-size="11" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-weight="700">W</text>
+      <text x="66" y="184" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Cloudflare WARP</text>
+      <text x="66" y="203" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10">MASQUE H2/H3 + SNI Finder</text>
+
+      <rect x="22" y="232" width="242" height="64" rx="15" fill="url(#screenCard)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <circle cx="44" cy="264" r="11" fill="#1C1C26"/>
+      <text x="44" y="268" text-anchor="middle" fill="#2DD4BF" font-size="11" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-weight="700">P</text>
+      <text x="66" y="258" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Psiphon Multi-Hop</text>
+      <text x="66" y="277" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10">12 Exit Regions • Relay Ready</text>
+
+      <rect x="22" y="306" width="242" height="64" rx="15" fill="url(#screenCard)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <circle cx="44" cy="338" r="11" fill="#1C1C26"/>
+      <text x="44" y="342" text-anchor="middle" fill="#7C83FF" font-size="11" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-weight="700">L</text>
+      <text x="66" y="332" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Lantern &amp; Firefox VPN</text>
+      <text x="66" y="351" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10">Radiance Core + Multi-Account</text>
+
+      <rect x="22" y="380" width="242" height="64" rx="15" fill="url(#screenCard)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <circle cx="44" cy="412" r="11" fill="#1C1C26"/>
+      <text x="44" y="416" text-anchor="middle" fill="#FACC15" font-size="11" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-weight="700">T</text>
+      <text x="66" y="406" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Tor • Proton • Opera</text>
+      <text x="66" y="425" fill="#9E9EA8" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="10">obfs4, Snowflake &amp; WireGuard</text>
+
+      <rect x="34" y="460" width="218" height="38" rx="19" fill="#0C0C11" stroke="#FFFFFF" stroke-opacity="0.15"/>
+      <rect x="84" y="465" width="58" height="28" rx="14" fill="#E11D48" fill-opacity="0.3"/>
+      <text x="113" y="483" text-anchor="middle" fill="#FF5A76" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="11" font-weight="700">Free</text>
+    </g>
+  </g>
+  <rect x="2" y="2" width="1396" height="696" rx="26" fill="none" stroke="#FF4769" stroke-opacity="0.34" stroke-width="1.8"/>
+</svg>

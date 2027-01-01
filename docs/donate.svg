@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="190" viewBox="0 0 1400 190" fill="none">
+  <defs>
+    <linearGradient id="supBg" x1="0" y1="0" x2="1400" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E080F"/>
+      <stop offset="50%" stop-color="#11060B"/>
+      <stop offset="100%" stop-color="#1E080F"/>
+    </linearGradient>
+    <linearGradient id="supHeart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF4769"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+    <linearGradient id="supSweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FF6B81" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="supClip"><rect x="2" y="2" width="1396" height="186" rx="24"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#supClip)">
+    <rect x="0" y="0" width="1400" height="190" fill="url(#supBg)"/>
+    <rect x="-320" y="0" width="280" height="190" fill="url(#supSweep)" transform="skewX(-18)">
+      <animate attributeName="x" values="-360;1750" dur="5s" repeatCount="indefinite"/>
+    </rect>
+
+    <circle cx="88" cy="95" r="56" fill="#FF3B5C" fill-opacity="0.22">
+      <animate attributeName="r" values="46;62;46" dur="2.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.85;0.3" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="54" y="61" width="76" height="76" rx="22" fill="#5A0014"/>
+    <rect x="48" y="55" width="76" height="76" rx="22" fill="url(#supHeart)" stroke="#FFA4B3" stroke-opacity="0.65" stroke-width="1.4"/>
+    <text x="86" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="36">♥</text>
+
+    <text x="154" y="84" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="30" font-weight="900">Support Oryx Omni</text>
+    <text x="154" y="118" fill="#CEB9BF" font-family="Segoe UI, Inter, Arial, Helvetica, sans-serif" font-size="16">Keep Oryx Omni 100% free, ad-free &amp; open-source for Android</text>
+
+    <rect x="1008" y="46" width="346" height="42" rx="21" fill="#520819"/>
+    <rect x="1004" y="41" width="346" height="42" rx="21" fill="#2A0B15" stroke="#FF5A76" stroke-opacity="0.6"/>
+    <text x="1177" y="67" text-anchor="middle" fill="#FF9AAA" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13.5" font-weight="800">USDT • TRX • BTC Accepted</text>
+
+    <rect x="1008" y="108" width="346" height="42" rx="21" fill="#0B0508"/>
+    <rect x="1004" y="103" width="346" height="42" rx="21" fill="#180D12" stroke="#FF3B5C" stroke-opacity="0.38"/>
+    <text x="1177" y="129" text-anchor="middle" fill="#F4DCE0" font-family="Consolas, DejaVu Sans Mono, Courier New, monospace" font-size="13" font-weight="700">Oryx Omni Android 3.3.3</text>
+  </g>
+  <rect x="2" y="2" width="1396" height="186" rx="24" fill="none" stroke="#FF4769" stroke-opacity="0.52" stroke-width="1.8"/>
+</svg>
